@@ -1,15 +1,25 @@
 // LoaderWrapper.js
+import { ROUTES } from "@constants/routes";
+import { router } from "expo-router";
+import { useEffect } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
-const LoaderWrapper = ({ loading, children }) => {
+const LoaderWrapper = ({ loading, children , ststus }) => {
+  useEffect(()=>{
+    if(ststus == 404)
+    {
+      router.push(ROUTES.LOGIN)
+    }
+  })
   return (
     <>
-      {children}
-      {loading && (
+     
+      {loading ? (
         <View style={styles.loaderWrapper}>
           <ActivityIndicator size="large" color="#fff" />
         </View>
-      )}
+        
+      ) :  children}
     </>
   );
 };

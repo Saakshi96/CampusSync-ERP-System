@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "944244300230",
+    "project_id": "campussync-470417",
+    "storage_bucket": "campussync-470417.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:944244300230:android:963bd5ed488aa3d073bac7",
+        "android_client_info": {
+          "package_name": "com.prashantyelurkar.CampusSync"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "944244300230-7cfluhg2vtn2s9ln3jq4q23md6kncmvr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.prashantyelurkar.CampusSync",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "944244300230-8teqc47ovambmfm91uutpo0ls8582gc1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7c-hy_CLYvxPZhc3NzWlJOr1ifq4iqoE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "944244300230-8teqc47ovambmfm91uutpo0ls8582gc1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "944244300230-6a7eub02tgpcjguh8tmnnamrgccaoplf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.prashantyelurkar.CampusSync"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

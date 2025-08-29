@@ -1,39 +1,30 @@
 // app/Layouts/MainLayout.js
 import { checkTokens } from "@actions/Controllers/TokenController";
+import LoaderWrapper from "@components/Loaders/LoaderWrapper";
+import { ROUTES } from '@constants/routes';
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Platform, View } from "react-native";
-
+import { Platform } from "react-native";
 const MainLayout = ({ children, title = "My App" }) => {
-  const [checking, setChecking] = useState(true); // 🚀 state to track token check
+  const [checking, setChecking] = useState(true); 
 
   useEffect(() => {
     const verifyTokens = async () => {
       const hasTokens = await checkTokens();
       if (!hasTokens) {
-        router.replace("/src/auth/login"); // ✅ use replace instead of push
+          router.replace(ROUTES.LOGIN); 
       } else {
-        setChecking(false); // ✅ allow children to render
+        setChecking(false); 
       }
     };
-
     verifyTokens();
-
     if (Platform.OS === "web") {
       document.title = "CampusSync | " + title;
     }
   }, [title]);
 
-  if (checking) {
-    // 🚀 While checking token, show nothing (or loader if you want)
-    return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-        <ActivityIndicator size="large" color="blue" />
-      </View>
-    );
-  }
 
-  return <>{children}</>;
+  return <LoaderWrapper loading={checking}>{children}</LoaderWrapper>;
 };
 
 export default MainLayout;

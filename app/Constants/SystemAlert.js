@@ -7,3 +7,5 @@ export const SystemAlert = (title, message) => {
     Alert.alert(title, message);
   }
 };
+
+
