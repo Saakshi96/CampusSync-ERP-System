@@ -12,7 +12,8 @@ module.exports = function (api) {
             '@constants':'./app/Constants',
             '@components': './app/Components',
             '@screens': './app/src/screens',
-            "@hooks" :'./app/hooks'
+            "@hooks" :'./app/hooks',
+            "@redux" :'./app/redux'
           },
         },
       ],

@@ -19,6 +19,7 @@
     "@react-navigation/elements": "^2.3.8",
     "@react-navigation/native": "^7.1.6",
     "@react-oauth/google": "^0.12.2",
+    "@reduxjs/toolkit": "^2.8.2",
     "axios": "^1.11.0",
     "babel-plugin-dotenv-import": "^3.0.1",
     "buffer": "^6.0.3",
@@ -49,6 +50,7 @@
     "react-native-screens": "~4.11.1",
     "react-native-web": "~0.20.0",
     "react-native-webview": "13.13.5",
+    "react-redux": "^9.2.0",
     "text-encoding": "^0.7.0"
   },
   "devDependencies": {

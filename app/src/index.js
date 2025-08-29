@@ -1,67 +1,65 @@
 // app/src/index.js 
 import { getServerAPI } from '@actions/Controllers/ConfigController';
 import MainLayout from '@components/Layouts/MainLayout';
-import { useNetwork } from '@hooks/network/NetworkProvider';
 import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useSelector } from 'react-redux';
 
-const  Home =()=> {
-const { isConnected } = useNetwork();
+const Home = () => {
+  const isUserVerified = useSelector((state)=> state.auth.isVerified)
+
   useEffect(() => {
     const getServer = async () => {
       try {
         const res = await getServerAPI();
         console.log(res.data);
         if (res) {
-          setName(res?.data?.name);
+          setName(res?.data?.service);
         }
       } catch (error) {
         console.error("Failed to get server API:", error);
-        setName("College ERP System"); 
+        setName("College ERP System");
       }
-    }
-    console.log(isConnected);
-    
-    if(isConnected)
-        getServer();
-
-  }, [isConnected]);
+    }    
+    if(isUserVerified)
+      getServer();
+  }, [isUserVerified]);
 
   const [name, setName] = useState("Loading...");
 
   return (
-        <MainLayout title={"Home"}>
-            <View style={styles.container}>
-                <View style={styles.main}>
-                    <Text style={styles.title}>{name}</Text>
-                    
-                    <View style={styles.navigationContainer}>
-                    <Link href="./src/screens/TeacherScreen" asChild>
-                        <Pressable >
-                        <Text style={styles.linkButtonText}>👨‍🏫 Teacher Portal</Text>
-                        <Text style={styles.linkButtonSubtext}>Start attendance sessions</Text>
-                        </Pressable>
-                    </Link>
+    <MainLayout title={"Home"}>
+      <View style={styles.container}>
+        <View style={styles.main}>
+          <Text style={styles.title}>{name}</Text>
 
-                    <Link href="./src/screens/StudentScreen" asChild>
-                        <Pressable >
-                        <Text style={styles.linkButtonText}>👨‍🎓 Student Portal</Text>
-                        <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
-                        </Pressable>
-                    </Link>
+          <View style={styles.navigationContainer}>
+            <Link href="./src/screens/TeacherScreen" asChild>
+              <Pressable >
+                <Text style={styles.linkButtonText}>👨‍🏫 Teacher Portal</Text>
+                <Text style={styles.linkButtonSubtext}>Start attendance sessions</Text>
+              </Pressable>
+            </Link>
 
-                    <Link href="./src/auth/login" asChild>
-                        <Pressable >
-                        <Text style={styles.linkButtonText}>👨‍🎓 Student Portal</Text>
-                        <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
-                        </Pressable>
-                    </Link>
-                    </View>
+            <Link href="./src/screens/StudentScreen" asChild>
+              <Pressable >
+                <Text style={styles.linkButtonText}>👨‍🎓 Student Portal</Text>
+                <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
+              </Pressable>
+            </Link>
 
-                </View>
-            </View>
-        </MainLayout>
+            <Link href="./src/auth/login" asChild>
+              <Pressable >
+                <Text style={styles.linkButtonText}>👨‍🎓 Student Portal</Text>
+                <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
+              </Pressable>
+            </Link>
+          </View>
+
+        </View>
+      </View>
+    </MainLayout>
   );
 }
 

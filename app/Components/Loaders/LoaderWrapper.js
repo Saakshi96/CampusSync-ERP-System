@@ -4,24 +4,23 @@ import { router } from "expo-router";
 import { useEffect } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
-const LoaderWrapper = ({ loading, children , ststus }) => {
-  useEffect(()=>{
-    if(ststus == 404)
-    {
-      router.push(ROUTES.LOGIN)
+const LoaderWrapper = ({ loading, children, status }) => {
+  useEffect(() => {
+    if (status == 404) {
+      router.push(ROUTES.LOGIN);
     }
-  })
-  return (
-    <>
-     
-      {loading ? (
-        <View style={styles.loaderWrapper}>
-          <ActivityIndicator size="large" color="#fff" />
-        </View>
-        
-      ) :  children}
-    </>
-  );
+  }, [status]);
+
+  if (loading) {
+    return (
+      <View style={styles.loaderWrapper}>
+        <ActivityIndicator size="large" color="#fff" />
+      </View>
+    );
+  }
+
+
+  return <>{children}</>;
 };
 
 const styles = StyleSheet.create({

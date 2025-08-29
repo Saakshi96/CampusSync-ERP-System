@@ -2,8 +2,11 @@
 
 import GoogleAuthentication from "@components/GoogleLogin/GoogleLogin";
 import Layout from "@components/Layouts/Layout";
+import { router } from "expo-router";
 import { useState } from "react";
 import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { setAuthToken } from "../../Actions/Controllers/TokenController";
+import { SystemAlert } from "../../Constants/SystemAlert";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -11,10 +14,12 @@ const Login = () => {
 
   const handleLogin = () => {
     if (!email || !password) {
-      alert("Please enter both email and password");
+      SystemAlert("🔐 Login Required","Please enter both email and password");
       return;
     }
-    alert(`Email: ${email}\nPassword: ${password}`);
+    SystemAlert(`Email: ${email}\nPassword: ${password}`);
+    setAuthToken('a.b.c')
+    router.push('/')
   };
 
   const handleGoogleLogin = (code) => {

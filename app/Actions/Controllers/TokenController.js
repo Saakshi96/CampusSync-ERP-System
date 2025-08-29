@@ -69,9 +69,7 @@ export const checkTokens = async () => {
 };
 
 // ✅ Synchronous check for web only
-const checkTokensSync = () => {
-  console.log(localStorage.getItem("_at") , localStorage.getItem("_bt") );
-  
+const checkTokensSync = () => {  
   return (
     localStorage.getItem("_at") != null &&
     localStorage.getItem("_bt") != null &&
