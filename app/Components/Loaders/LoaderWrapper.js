@@ -1,16 +1,30 @@
 // LoaderWrapper.js
+import { serverError } from "@constants/Alerts";
 import { ROUTES } from "@constants/routes";
 import { router } from "expo-router";
 import { useEffect } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 const LoaderWrapper = ({ loading, children, status }) => {
-  useEffect(() => {
-    if (status == 404) {
+  useEffect(() => {    
+    if (status == 404 || status ==403) {
       router.push(ROUTES.LOGIN);
+    }
+    if(status ==500)
+    {
+      serverError()
     }
   }, [status]);
 
+
+  if(status ==500)
+  {
+    return(
+      <View>
+        <Text>Server Error</Text>
+      </View>
+    )
+  }
   if (loading) {
     return (
       <View style={styles.loaderWrapper}>
@@ -18,6 +32,8 @@ const LoaderWrapper = ({ loading, children, status }) => {
       </View>
     );
   }
+
+
 
 
   return <>{children}</>;

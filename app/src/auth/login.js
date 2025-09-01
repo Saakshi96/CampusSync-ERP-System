@@ -4,10 +4,10 @@ import GoogleAuthentication from "@components/GoogleLogin/GoogleLogin";
 import Layout from "@components/Layouts/Layout";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { Button, Text, TextInput, View } from "react-native";
 import { setAuthToken } from "../../Actions/Controllers/TokenController";
 import { SystemAlert } from "../../Constants/SystemAlert";
-
+import { loginStyle as styles } from "./loginStyle";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +28,8 @@ const Login = () => {
 
   return (
     <Layout title="Login">
-      <View style={styles.container}>
+      <View style={styles.main}>
+        <View style={styles.container}>
         <Text style={styles.title}>Login</Text>
 
         <TextInput
@@ -49,34 +50,15 @@ const Login = () => {
         />
 
         <Button title="Login" onPress={handleLogin} />
-        <GoogleAuthentication onSuccess={handleGoogleLogin} />
+        <View style={styles.google_login}>
+          <GoogleAuthentication onSuccess={handleGoogleLogin} />
+        </View>
+      </View>
       </View>
     </Layout>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: 20,
-    backgroundColor: "#fff",
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 30,
-    textAlign: "center",
-  },
-  input: {
-    height: 50,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    marginBottom: 15,
-    paddingHorizontal: 10,
-    fontSize: 16,
-  },
-});
+
 
 export default Login;

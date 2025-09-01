@@ -1,8 +1,8 @@
 // components/GoogleAuthentication.tsx
 import { SystemAlert } from "@constants/SystemAlert";
 import {
-    NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID,
-    NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+  NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+  NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID,
 } from "@env";
 import { useGoogleAuth } from "@hooks/useGoogleAuth";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
@@ -10,7 +10,7 @@ import { useEffect } from "react";
 import { Button, Platform, View } from "react-native";
 
 const GoogleAuthentication = ({ onSuccess }) => {
-  let onGoogleLoginWeb;
+  let onGoogleLoginWeb ;
   if (Platform.OS === "web") {
     onGoogleLoginWeb = useGoogleAuth({ onSuccess });
   }

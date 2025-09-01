@@ -8,18 +8,23 @@ import { useSelector } from 'react-redux';
 
 const Home = () => {
   const isUserVerified = useSelector((state)=> state.auth.isVerified)
-
+  const [loading , setLoading] = useState(true)
+  const [status, setStatus] = useState(null)
   useEffect(() => {
     const getServer = async () => {
       try {
         const res = await getServerAPI();
         console.log(res.data);
-        if (res) {
+        setStatus(res.status)
+        if (res.status ==200) {
           setName(res?.data?.service);
         }
       } catch (error) {
         console.error("Failed to get server API:", error);
         setName("College ERP System");
+      }
+      finally{
+        setLoading(false)
       }
     }    
     if(isUserVerified)
@@ -29,7 +34,7 @@ const Home = () => {
   const [name, setName] = useState("Loading...");
 
   return (
-    <MainLayout title={"Home"}>
+    <MainLayout title={"Home"} loading={loading}  status={status}>
       <View style={styles.container}>
         <View style={styles.main}>
           <Text style={styles.title}>{name}</Text>
@@ -52,6 +57,12 @@ const Home = () => {
             <Link href="./src/auth/login" asChild>
               <Pressable >
                 <Text style={styles.linkButtonText}>👨‍🎓 Student Portal</Text>
+                <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
+              </Pressable>
+            </Link>
+             <Link href="./src/dashboard" asChild>
+              <Pressable >
+                <Text style={styles.linkButtonText}>👨‍🎓 dashboard</Text>
                 <Text style={styles.linkButtonSubtext}>Mark your attendance</Text>
               </Pressable>
             </Link>

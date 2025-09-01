@@ -61,7 +61,10 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="campussync"/>
+                  <data
+                    android:scheme="http"
+                    android:host="192.168.0.109"
+                    android:port="8081" />
       </intent-filter>
 
     </activity>

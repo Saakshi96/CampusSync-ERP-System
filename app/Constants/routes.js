@@ -2,5 +2,6 @@
 export const ROUTES = {
   HOME: "/",
   LOGIN:'/src/auth/login',
+  LOGOUT:'/src/auth/logout'
   
 };

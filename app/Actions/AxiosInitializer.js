@@ -1,7 +1,7 @@
-
 import { NEXT_PUBLIC_DEVELOPMENT_URL, NEXT_PUBLIC_PRODUCTION_URL } from '@env';
 import axios from "axios";
 import { getAuthToken } from "./Controllers/TokenController";
+
 const __DEV__ = global?.__DEV__;
 
 const baseURL = __DEV__
@@ -16,33 +16,43 @@ const myrouter = axios.create({
   timeout: 10000,
 });
 
+// ✅ Request Interceptor
 myrouter.interceptors.request.use(
-  (config) => {
-    const token = getAuthToken();
-    if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
+  async (config) => {
+    try {
+      const token = await getAuthToken(); // in case it's async
+      if (token) {
+        config.headers["Authorization"] = `Bearer ${token}`;
+      }
+    } catch (err) {
+      console.warn("Token fetch failed:", err);
     }
     return config;
   },
   (error) => Promise.reject(error)
 );
 
+// ✅ Response Interceptor
 myrouter.interceptors.response.use(
-  (response) => ({
-    status: response.status,
-    data: response.data,
-    success: true,
-  }),
+  (response) => {
+    return {
+      status: response.status,
+      data: response.data,
+      success: true,
+      message: response.data?.message || "Request successful",
+    };
+  },
   (error) => {
-    console.log( error);
-    
+    console.error("API Error:", error?.response || error?.message);
+
     const errResponse = error.response || {};
-    const data = errResponse.data || { message: "Something went wrong" };
-    return Promise.resolve({
+    const data = errResponse.data || {};
+    return {
       status: errResponse.status || 500,
       data,
       success: false,
-    });
+      message: data?.message || "Something went wrong",
+    };
   }
 );
 

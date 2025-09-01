@@ -5,23 +5,33 @@ const NetworkContext = createContext(null);
 
 export const NetworkProvider = ({ children }) => {
   const [isConnected, setIsConnected] = useState(false);
+  const [isChecking, setIsChecking] = useState(true); 
 
   useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      // Prefer isInternetReachable when available
+    NetInfo.fetch().then(state => {
       if (state.isInternetReachable !== null) {
         setIsConnected(state.isInternetReachable);
       } else {
-        // fallback if isInternetReachable is not yet resolved
         setIsConnected(state.isConnected);
       }
+      setIsChecking(false); 
+    });
+
+
+    const unsubscribe = NetInfo.addEventListener(state => {
+      if (state.isInternetReachable !== null) {
+        setIsConnected(state.isInternetReachable);
+      } else {
+        setIsConnected(state.isConnected);
+      }
+      setIsChecking(false);
     });
 
     return () => unsubscribe();
   }, []);
 
   return (
-    <NetworkContext.Provider value={{ isConnected }}>
+    <NetworkContext.Provider value={{ isConnected, isChecking }}>
       {children}
     </NetworkContext.Provider>
   );
