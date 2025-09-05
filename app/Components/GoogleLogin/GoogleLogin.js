@@ -4,10 +4,11 @@ import {
   NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID,
   NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID,
 } from "@env";
+import { Ionicons } from "@expo/vector-icons";
 import { useGoogleAuth } from "@hooks/useGoogleAuth";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import { useEffect } from "react";
-import { Button, Platform, View } from "react-native";
+import { Platform, StyleSheet, TouchableOpacity } from "react-native";
 
 const GoogleAuthentication = ({ onSuccess }) => {
   let onGoogleLoginWeb ;
@@ -39,19 +40,35 @@ const GoogleAuthentication = ({ onSuccess }) => {
     }
   };
 
-  if (Platform.OS === "web") {
+
     return (
-      <View>
-        <Button title="Google Sign In (Web)" onPress={onGoogleLoginWeb} />
-      </View>
+            <TouchableOpacity style={styles.signInActiveButton} onPress={()=> Platform.OS === "web"? onGoogleLoginWeb() :signInNative() }>
+                <Ionicons
+                name="logo-google" 
+
+                size={20}
+                color={"white"}
+                />
+                {/* <Text style={styles.signInText}>Sign In With Google</Text> */}
+              </TouchableOpacity>
     );
-  }
+  
 
-  return (
-    <View>
-      <Button title="Google Sign In (Native)" onPress={signInNative} />
-    </View>
-  );
+
 };
-
+const styles = StyleSheet.create({
+    signInActiveButton:{
+    backgroundColor: "#3B82F6",
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: "center",
+    flex:1
+    
+  },
+    signInText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+})
 export default GoogleAuthentication;

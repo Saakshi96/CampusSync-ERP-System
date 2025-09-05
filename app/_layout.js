@@ -11,9 +11,20 @@ export default function RootLayout() {
         <Stack>
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen
-         
             name="src/auth/login"
             options={{ headerShown: false, title: "Login" }}
+          />
+          <Stack.Screen
+            name="src/auth/logout"
+            options={{ headerShown: false, title: "Logout" }}
+          />
+          <Stack.Screen
+            name="src/auth/forget"
+            options={{ headerShown: false, title: "Forget Password" }}
+          />
+          <Stack.Screen
+            name="src/auth/reset/[token]"
+            options={{ headerShown: false, title: "reset Password" }}
           />
           <Stack.Screen
             name="src/screens/TeacherScreen"
@@ -25,7 +36,11 @@ export default function RootLayout() {
           />
           <Stack.Screen
             name="src/dashboard"
-            options={{ headerShown: false, title: "Student Portal" , animation: "none",  }}
+            options={{
+              headerShown: false,
+              title: "Student Portal",
+              animation: "none",
+            }}
           />
         </Stack>
       </NetworkProvider>

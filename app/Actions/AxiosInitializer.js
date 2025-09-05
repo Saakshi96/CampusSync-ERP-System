@@ -43,7 +43,7 @@ myrouter.interceptors.response.use(
     };
   },
   (error) => {
-    console.error("API Error:", error?.response || error?.message);
+    // console.error("API Error:", error?.response || error?.message);
 
     const errResponse = error.response || {};
     const data = errResponse.data || {};

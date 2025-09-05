@@ -7,11 +7,11 @@ import { ROUTES } from "@constants/routes";
 import { useNetwork } from "@hooks/network/NetworkProvider";
 import { setVerified } from "@redux/slices/authSlice";
 import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Platform } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 import { sessionExpiredAlert } from "../../Constants/Alerts";
-import ResponsiveDashboardLayout from '../Layouts/DashboardLayout';
+import ResponsiveDashboardLayout from "../Layouts/DashboardLayout";
 
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 10000; // 10 sec
@@ -24,7 +24,6 @@ const MainLayout = ({
 }) => {
   const isUserVerified = useSelector((state) => state.auth.isVerified);
   const { isConnected, isChecking } = useNetwork();
-  const [lStatus, setLStatus] = useState(null);
   const retryCount = useRef(0);
   const dispatch = useDispatch();
 
@@ -37,17 +36,11 @@ const MainLayout = ({
           router.replace(ROUTES.LOGIN);
           return;
         }
-
+        if (isUserVerified) return;
         const res = await verifyAuth();
-        setLStatus(res.status);
-
         if (res.success) {
           retryCount.current = 0;
-          if (res.data?.isVerified) {
-            dispatch(setVerified(res.data?.isVerified));
-          } else {
-            sessionExpiredAlert();
-          }
+          if (res.data?.isVerified) dispatch(setVerified(res.data?.isVerified));
         } else if (res.status === 500) {
           if (retryCount.current < MAX_RETRIES) {
             retryCount.current += 1;
@@ -56,6 +49,9 @@ const MainLayout = ({
           } else {
             serverBusyAlert();
           }
+        }
+        else{
+          sessionExpiredAlert()
         }
       } catch (err) {
         console.log("Error verifying:", err);
@@ -73,7 +69,7 @@ const MainLayout = ({
       showNonternetAlert();
     }
 
-    if (isConnected && !isUserVerified) {
+    if (isConnected) {
       verifyTokens();
     }
 
@@ -87,17 +83,14 @@ const MainLayout = ({
   }, [title, isUserVerified, isConnected]);
 
   return (
-
-      <LoaderWrapper
-        loading={!isUserVerified || loading}
-        status={status || lStatus}
-      >
-        <ResponsiveDashboardLayout title={title}>
+    <LoaderWrapper
+      loading={!isUserVerified || loading}
+      status={isUserVerified?status:200}
+    >
+      <ResponsiveDashboardLayout title={title}>
         {isUserVerified ? children : null}
-
-        </ResponsiveDashboardLayout>
-      </LoaderWrapper>
-
+      </ResponsiveDashboardLayout>
+    </LoaderWrapper>
   );
 };
 

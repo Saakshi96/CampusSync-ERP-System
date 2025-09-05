@@ -36,9 +36,11 @@ const getSidebarWidth = () => {
 };
 
 const handleUrl=(url)=>{
-    closeMobileSidebar()
+    closeMobileSidebar() 
+
     if(url)
-        router.push(url)
+        router.replace(url)
+
 }
     return (
         <Animated.View
