@@ -2,8 +2,6 @@ import Sidebar from "@components/DashboardComponants/SideBar";
 import TopBar from "@components/DashboardComponants/TopBar";
 import { getMenuItems } from "@constants/SideBarMenuItems";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-
 import {
   Animated,
   Dimensions,
@@ -13,9 +11,11 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useSelector } from "react-redux";
 
 const ResponsiveDashboardLayout = ({ children, title }) => {
   const user = useSelector((state) => state.user.user);
+
 
   const [screenData, setScreenData] = useState(Dimensions.get("window"));
   const [sidebarOpen, setSidebarOpen] = useState(false);

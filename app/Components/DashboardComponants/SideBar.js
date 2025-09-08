@@ -20,10 +20,20 @@ const Sidebar = ({
   title,
   user,
 }) => {
-
   const routerName = useRoute().name;
-  console.log(routerName , menuItems);
-  
+  useEffect(() => {
+    if (!menuItems) return;
+
+    const isValid = menuItems.some((item) => item.activeLinks.includes(routerName));
+    console.log(isValid , routerName)
+    
+    if (!isValid && routerName!='index') {
+      router.push(menuItems[0].link); 
+    }
+
+    
+  }, [menuItems, routerName]);
+
   const profileCreate = () => {
     if (!user.name) return;
     let initial = "";
@@ -53,7 +63,7 @@ const Sidebar = ({
   };
 
   const handleUrl = (url) => {
-    closeMobileSidebar();
+    closeMobileSidebar();    
     if (url) router.push(url);
   };
 
@@ -114,21 +124,21 @@ const Sidebar = ({
               key={index}
               style={[
                 styles.menuItem,
-                routerName == item.link && styles.activeMenuItem,
+                item.activeLinks.includes(routerName) && styles.activeMenuItem,
                 sidebarCollapsed && !isMobile && styles.collapsedMenuItem,
               ]}
               onPress={() => handleUrl(item.link)}
             >
               <Ionicons
-                name={routerName == item.link? item.activeIcon : item.icon}
+                name={item.activeLinks.includes(routerName) ? item.activeIcon : item.icon}
                 size={24}
-                color={routerName == item.link ? "#3B82F6" : "#666"}
+                color={item.activeLinks.includes(routerName) ? "#3B82F6" : "#666"}
               />
               {((!isMobile && !sidebarCollapsed) || isMobile) && (
                 <Text
                   style={[
                     styles.menuText,
-                    item.active && styles.activeMenuText,
+                    item.activeLinks.includes(routerName)  && styles.activeMenuText,
                   ]}
                 >
                   {item.label}
@@ -176,7 +186,6 @@ const Sidebar = ({
     </Animated.View>
   );
 };
-
 
 const styles = StyleSheet.create({
   sidebar: {

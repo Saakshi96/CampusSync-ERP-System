@@ -27,7 +27,6 @@ const MainLayout = ({
   const { isConnected, isChecking } = useNetwork();
   const retryCount = useRef(0);
   const dispatch = useDispatch();
-
   useEffect(() => {
     const verifyTokens = async () => {
       try {
@@ -69,6 +68,7 @@ const MainLayout = ({
       }
     };
 
+
     if (!isConnected && !isChecking) {
       showNonternetAlert();
     }
@@ -76,6 +76,7 @@ const MainLayout = ({
     if (isConnected) {
       verifyTokens();
     }
+    
 
     if (Platform.OS === "web") {
       const prevTitle = document.title;

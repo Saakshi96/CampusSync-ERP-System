@@ -31,15 +31,28 @@ export default function RootLayout() {
 
 
 
-{/* ADMIN */}
+          {/* ADMIN */}
           <Stack.Screen
-            name="src/admin/department"
+            name="src/admin/department/index"
             options={{ headerShown: false, title: "Department" }}
-          />          
+          />      
+                    <Stack.Screen
+            name="src/admin/department/[dept_id]"
+            options={{ headerShown: false, title: "Department details" }}
+          />      
           <Stack.Screen
             name="src/admin/dashboard"
             options={{ headerShown: false, title: "Dashboard" }}
           />
+
+          {/* STUDENT */}
+          <Stack.Screen
+            name="src/student/dashboard"
+            options={{ headerShown: false, title: "Dashboard" }}
+          />          
+
+
+
 
 
           <Stack.Screen

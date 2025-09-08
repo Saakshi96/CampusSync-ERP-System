@@ -1,11 +1,69 @@
-import Home from "./src";
+import MainLayout from "@components/Layouts/MainLayout";
+import { StyleSheet, Text, View } from "react-native";
 
-const Main = () => {
+export default function WelcomeScreen() {
   return (
-   
-      <Home/>
-    
-  );
-};
+    <MainLayout title='Home'>
+      <View style={styles.container}>
+        {/* Welcome Text */}
+        <Text style={styles.title}>Welcome to CampusSync ERP</Text>
 
-export default Main;
+        <Text style={styles.subtitle}>
+          CampusSync ERP is a unified platform for managing academics, 
+          attendance, timetable, and communication between Students, 
+          Teachers, and Admins.
+        </Text>
+
+
+
+
+      </View>
+    </MainLayout>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    backgroundColor: "white",
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#333",
+    textAlign: "center",
+    marginBottom: 15,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#555",
+    textAlign: "center",
+    marginBottom: 20,
+    lineHeight: 22,
+  },
+  instructions: {
+    fontSize: 14,
+    color: "#444",
+    textAlign: "left",
+    marginBottom: 40,
+    lineHeight: 22,
+  },
+  buttonGroup: {
+    width: "100%",
+    alignItems: "center",
+  },
+  button: {
+    backgroundColor: "#3b5998",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    borderRadius: 10,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+});

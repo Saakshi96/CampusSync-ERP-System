@@ -6,57 +6,69 @@ const StudentMenuItems = [
     activeIcon: "home",
     label: "Dashboard",
     active: true,
+    link: ROUTES.STUDENT_DASHBOARD,
+    activeLinks: [ROUTES.STUDENT_DASHBOARD],
   },
   {
     icon: "analytics-outline",
     activeIcon: "analytics",
     label: "Attendance",
+    activeLinks: [],
   },
   {
     icon: "calendar-outline",
     activeIcon: "calendar",
     label: "Timetable",
+    activeLinks: [],
   },
   {
     icon: "book-outline",
     activeIcon: "book",
     label: "Syllabus",
+    activeLinks: [],
   },
   {
     icon: "school-outline",
     activeIcon: "school",
     label: "Exams",
+    activeLinks: [],
   },
-    {
+  {
     icon: "ribbon-outline",
     activeIcon: "ribbon",
-    label: "Academic Reports",   
+    label: "Academic Reports",
+    activeLinks: [],
   },
   {
     icon: "notifications-outline",
     activeIcon: "notifications",
     label: "Notifications",
+    activeLinks: [],
   },
   {
     icon: "document-text-outline",
     activeIcon: "document-text",
     label: "Study Material",
+    activeLinks: [],
   },
   {
     icon: "chatbubble-ellipses-outline",
     activeIcon: "chatbubble-ellipses",
     label: "Messages",
+    activeLinks: [],
   },
   {
     icon: "settings-outline",
     activeIcon: "settings",
     label: "Settings",
+    activeLinks: [],
   },
   {
     icon: "log-out-outline",
     activeIcon: "log-out",
     label: "Logout",
     link: ROUTES.LOGOUT,
+    activeLinks: [],
   },
 ];
 const TeacherMenuItems = [
@@ -82,67 +94,78 @@ const AdminMenuItem = [
     activeIcon: "home",
     label: "Dashboard",
     link: ROUTES.ADMIN_DASHBOARD,
-
+    activeLinks: [ROUTES.ADMIN_DASHBOARD],
   },
   {
     icon: "business-outline",
     activeIcon: "business",
     label: "Departments",
     link: ROUTES.ADMIN_DEPARTMENTS,
+    activeLinks: [
+      ROUTES.ADMIN_DEPARTMENTS + "/index",
+      ROUTES.ADMIN_DEPARTMENTS_VIEW,
+    ],
   },
   {
     icon: "people-outline",
     activeIcon: "people",
     label: "Students",
     link: ROUTES.ADMIN_STUDENTS,
+    activeLinks: [ROUTES.ADMIN_STUDENTS],
   },
   {
     icon: "school-outline",
     activeIcon: "school",
     label: "Faculty",
     link: ROUTES.ADMIN_FACULTY,
+    activeLinks: [ROUTES.ADMIN_FACULTY],
   },
   {
     icon: "book-outline",
     activeIcon: "book",
     label: "Courses / Scheme",
     link: ROUTES.ADMIN_SCHEME,
+    activeLinks: [],
   },
   {
     icon: "calendar-outline",
     activeIcon: "calendar",
     label: "Timetable",
     link: ROUTES.ADMIN_TIMETABLE,
+    activeLinks: [],
   },
   {
     icon: "checkbox-outline",
     activeIcon: "checkbox",
     label: "Attendance",
     link: ROUTES.ADMIN_ATTENDANCE,
+    activeLinks: [],
   },
   {
     icon: "stats-chart-outline",
     activeIcon: "stats-chart",
     label: "Analytics",
     link: ROUTES.ADMIN_ANALYTICS,
+    activeLinks: [],
   },
   {
     icon: "settings-outline",
     activeIcon: "settings",
     label: "Settings",
     link: ROUTES.ADMIN_SETTINGS,
+    activeLinks: [],
   },
   {
     icon: "log-out-outline",
     activeIcon: "log-out",
     label: "Logout",
     link: ROUTES.LOGOUT,
+    activeLinks: [],
   },
 ];
-
 
 export const getMenuItems = (role) => {
   if (role == "student") return StudentMenuItems;
   if (role == "teacher") return TeacherMenuItems;
-  if(role == "admin") return AdminMenuItem;
+  if (role == "admin") return AdminMenuItem;
 };
