@@ -20,6 +20,7 @@ import { SystemAlert } from "../../Constants/SystemAlert";
 import { ROUTES } from "../../Constants/routes";
 
 import LoderWrapper from "../../Components/Loaders/LoaderWrapper";
+import { setUserProfile } from "../../redux/slices/userSlice";
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,10 +48,13 @@ export default function LoginScreen() {
         password: password || null,
         isGoogleLogin: isGoogle,
         googleCode: code,
+        platform:Platform.OS
       });
       setStatus(res.status)
       if (res.data.success) {
         setAuthToken(res.data.token);
+            dispatch(setUserProfile(res.data?.user))
+
         dispatch(setVerified(true));
         router.replace(ROUTES.HOME);
       } else {

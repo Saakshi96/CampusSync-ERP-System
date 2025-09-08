@@ -1,7 +1,9 @@
 import Sidebar from "@components/DashboardComponants/SideBar";
 import TopBar from "@components/DashboardComponants/TopBar";
-import { StudentMenuItems } from "@constants/SideBarMenuItems";
+import { getMenuItems } from "@constants/SideBarMenuItems";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+
 import {
   Animated,
   Dimensions,
@@ -12,7 +14,9 @@ import {
   View,
 } from "react-native";
 
-const ResponsiveDashboardLayout = ({children , title}) => {
+const ResponsiveDashboardLayout = ({ children, title }) => {
+  const user = useSelector((state) => state.user.user);
+
   const [screenData, setScreenData] = useState(Dimensions.get("window"));
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -42,8 +46,6 @@ const ResponsiveDashboardLayout = ({children , title}) => {
     }).start();
   }, [sidebarOpen]);
 
-
-
   const toggleSidebar = () => {
     if (isMobile) {
       setSidebarOpen(!sidebarOpen);
@@ -53,7 +55,7 @@ const ResponsiveDashboardLayout = ({children , title}) => {
   };
 
   const closeMobileSidebar = () => {
-    if (isMobile) {      
+    if (isMobile) {
       setSidebarOpen(false);
     }
   };
@@ -64,6 +66,7 @@ const ResponsiveDashboardLayout = ({children , title}) => {
     }
     return sidebarCollapsed ? 70 : 250;
   };
+
 
   return (
     <SafeAreaView style={styles.container}>
@@ -77,28 +80,27 @@ const ResponsiveDashboardLayout = ({children , title}) => {
         />
       )}
 
-
       <Sidebar
-      title={title}
+        user={user}
+        title={title}
         isMobile={isMobile}
         sidebarCollapsed={sidebarCollapsed}
         sidebarOpen={sidebarOpen}
         toggleSidebar={toggleSidebar}
         closeMobileSidebar={closeMobileSidebar}
-        menuItems={StudentMenuItems}
+        menuItems={getMenuItems(user.role)}
       />
 
       <View
         style={[styles.mainContent, { marginLeft: getMainContentMargin() }]}
       >
-        <TopBar 
-        isMobile={isMobile}
-        title={title}
-          toggleSidebar={toggleSidebar} />
+        <TopBar
+          isMobile={isMobile}
+          title={title}
+          toggleSidebar={toggleSidebar}
+        />
 
-          {children}
-
-
+        {children}
       </View>
     </SafeAreaView>
   );
@@ -107,7 +109,7 @@ const ResponsiveDashboardLayout = ({children , title}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection:"row",
+    flexDirection: "row",
     backgroundColor: "#f8fafc",
   },
   overlay: {

@@ -10,7 +10,7 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setVerified: (state, action) => {      
-      state.isVerified = action.payload; // true or false
+      state.isVerified = action.payload; 
     },
     resetAuth: (state) => {
       state.isVerified = false;

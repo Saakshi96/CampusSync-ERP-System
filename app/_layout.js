@@ -18,6 +18,7 @@ export default function RootLayout() {
             name="src/auth/logout"
             options={{ headerShown: false, title: "Logout" }}
           />
+
           <Stack.Screen
             name="src/auth/forget"
             options={{ headerShown: false, title: "Forget Password" }}
@@ -26,6 +27,21 @@ export default function RootLayout() {
             name="src/auth/reset/[token]"
             options={{ headerShown: false, title: "reset Password" }}
           />
+
+
+
+
+{/* ADMIN */}
+          <Stack.Screen
+            name="src/admin/department"
+            options={{ headerShown: false, title: "Department" }}
+          />          
+          <Stack.Screen
+            name="src/admin/dashboard"
+            options={{ headerShown: false, title: "Dashboard" }}
+          />
+
+
           <Stack.Screen
             name="src/screens/TeacherScreen"
             options={{ headerShown: false, title: "Teacher Portal" }}

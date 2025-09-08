@@ -6,6 +6,7 @@ import { serverBusyAlert, showNonternetAlert } from "@constants/Alerts";
 import { ROUTES } from "@constants/routes";
 import { useNetwork } from "@hooks/network/NetworkProvider";
 import { setVerified } from "@redux/slices/authSlice";
+import { setUserProfile } from "@redux/slices/userSlice";
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
 import { Platform } from "react-native";
@@ -40,7 +41,10 @@ const MainLayout = ({
         const res = await verifyAuth();
         if (res.success) {
           retryCount.current = 0;
-          if (res.data?.isVerified) dispatch(setVerified(res.data?.isVerified));
+          if (res.data?.isVerified) {
+            dispatch(setVerified(res.data?.isVerified));
+            dispatch(setUserProfile(res.data?.user))
+          }
         } else if (res.status === 500) {
           if (retryCount.current < MAX_RETRIES) {
             retryCount.current += 1;
