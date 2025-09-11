@@ -1,24 +1,25 @@
-import MainLayout from "@components/Layouts/MainLayout";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
+import Home from './src/index2';
 
 export default function WelcomeScreen() {
   return (
-    <MainLayout title='Home'>
-      <View style={styles.container}>
-        {/* Welcome Text */}
-        <Text style={styles.title}>Welcome to CampusSync ERP</Text>
+    // <MainLayout title='Home'>
+    //   <View style={styles.container}>
+    //     {/* Welcome Text */}
+    //     <Text style={styles.title}>Welcome to CampusSync ERP</Text>
 
-        <Text style={styles.subtitle}>
-          CampusSync ERP is a unified platform for managing academics, 
-          attendance, timetable, and communication between Students, 
-          Teachers, and Admins.
-        </Text>
-
-
+    //     <Text style={styles.subtitle}>
+    //       CampusSync ERP is a unified platform for managing academics, 
+    //       attendance, timetable, and communication between Students, 
+    //       Teachers, and Admins.
+    //     </Text>
 
 
-      </View>
-    </MainLayout>
+
+
+    //   </View>
+    // </MainLayout>
+    <Home/>
   );
 }
 

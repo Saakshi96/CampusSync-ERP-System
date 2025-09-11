@@ -7,13 +7,14 @@ const StudentMenuItems = [
     label: "Dashboard",
     active: true,
     link: ROUTES.STUDENT_DASHBOARD,
-    activeLinks: [ROUTES.STUDENT_DASHBOARD],
+    activeLinks: [ROUTES.STUDENT_DASHBOARD ],
   },
   {
     icon: "analytics-outline",
     activeIcon: "analytics",
     label: "Attendance",
-    activeLinks: [],
+    link:ROUTES.STUDENT_ATTENDENCE,
+    activeLinks: [ROUTES.STUDENT_ATTENDENCE , ROUTES.STUDENT_LECTURE_ATTENDENCE] ,
   },
   {
     icon: "calendar-outline",
@@ -61,7 +62,8 @@ const StudentMenuItems = [
     icon: "settings-outline",
     activeIcon: "settings",
     label: "Settings",
-    activeLinks: [],
+    link:ROUTES.STUDENT_DEVICE_VERIFICATION,
+    activeLinks: [ROUTES.STUDENT_DEVICE_VERIFICATION],
   },
   {
     icon: "log-out-outline",
@@ -77,14 +79,24 @@ const TeacherMenuItems = [
     activeIcon: "home",
     label: "Dashboard",
     active: true,
+    link:ROUTES.FACULTY_DASHBOARD,
+      activeLinks: [ROUTES.FACULTY_DASHBOARD],
   },
-  { icon: "analytics-outline", activeIcon: "analytics", label: "Analytics" },
-  { icon: "settings-outline", activeIcon: "settings", label: "Settings" },
+    {
+    icon: "analytics-outline",
+    activeIcon: "analytics",
+    label: "Attendance",
+    link:ROUTES.FACULTY_ATTENDENCE,
+    activeLinks: [ROUTES.FACULTY_ATTENDENCE , ROUTES.FACULTY_LECTURE_ATTENDENCE] ,
+  },
+  { icon: "analytics-outline", activeIcon: "analytics", label: "Analytics" ,  activeLinks: [],},
+  { icon: "settings-outline", activeIcon: "settings", label: "Settings" ,  activeLinks: [],},
   {
     icon: "log-out-outline",
     activeIcon: "log-out",
     label: "Logout",
     link: ROUTES.LOGOUT,
+      activeLinks: [],
   },
 ];
 

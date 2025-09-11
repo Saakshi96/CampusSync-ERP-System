@@ -7,7 +7,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 const LoaderWrapper = ({ loading, children, status }) => {
   useEffect(() => {    
-    if (status === 404 || status === 403) {
+    if (  status === 401) {
       router.push(ROUTES.LOGIN);
     }
     if (status === 500) {

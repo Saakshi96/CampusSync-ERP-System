@@ -19,39 +19,7 @@ const TeacherScreen =() => {
   const isFocused = useIsFocused();
 const SERVICE_UUID = '12345678-1234-1234-1234-123456789012';
 
-  //   // App state change handler
-  //   const handleAppStateChange = (nextAppState) => {
-  //     console.log(`📱 TeacherScreen - App state: ${nextAppState}`);
-      
-  //     if (nextAppState === 'background') {
-  //       console.log('📱 App backgrounded - keeping session active');
-  //       if (isAdvertising) {
-  //         setStatus(`Background mode: ${currentToken}`);
-  //       }
-  //     } else if (nextAppState === 'active' && isFocused) {
-  //       console.log('📱 App foregrounded');
-  //       // Refresh status when app comes back to foreground
-  //       const currentStatus = getAdvertisingStatus();
-  //       if (currentStatus.isAdvertising) {
-  //         setIsAdvertising(true);
-  //         setCurrentToken(currentStatus.token);
-  //         setStatus(`Broadcasting: ${currentStatus.token}`);
-  //       } else {
-  //         setIsAdvertising(false);
-  //         setCurrentToken(null);
-  //         setStatus('Ready to start attendance');
-  //       }
-  //     }
-  //   };
-
-  //   const subscription = AppState.addEventListener('change', handleAppStateChange);
-    
-  //   return () => {
-  //     subscription?.remove();
-  //     // Emergency cleanup when component unmounts completely
-  //     emergencyCleanup();
-  //   };
-  // }, [isAdvertising, currentToken, isFocused]);
+ 
 
   const handleStartAttendance = async () => {
     try {

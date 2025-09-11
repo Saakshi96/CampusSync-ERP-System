@@ -20,14 +20,15 @@ const Sidebar = ({
   title,
   user,
 }) => {
-  const routerName = useRoute().name;
+const routerNameRaw = useRoute().name;
+const routerName = routerNameRaw.replace(/\/index$/, "");
   useEffect(() => {
-    if (!menuItems) return;
+    if (!menuItems) return;  
+      
+    const isValid = menuItems.some((item) => item.activeLinks.includes(routerName));    
+  
 
-    const isValid = menuItems.some((item) => item.activeLinks.includes(routerName));
-    console.log(isValid , routerName)
-    
-    if (!isValid && routerName!='index') {
+    if (!isValid && routerName!='index' ) {
       router.push(menuItems[0].link); 
     }
 
