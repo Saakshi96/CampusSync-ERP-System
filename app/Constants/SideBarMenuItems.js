@@ -114,9 +114,17 @@ const AdminMenuItem = [
     label: "Departments",
     link: ROUTES.ADMIN_DEPARTMENTS,
     activeLinks: [
-      ROUTES.ADMIN_DEPARTMENTS + "/index",
+      ROUTES.ADMIN_DEPARTMENTS,
       ROUTES.ADMIN_DEPARTMENTS_VIEW,
+      ROUTES.ADMIN_DEPARTMENTS_NEW,
     ],
+  },
+    {
+    icon: "school-outline",
+    activeIcon: "school",
+    label: "Faculty",
+    link: ROUTES.ADMIN_FACULTY,
+    activeLinks: [ROUTES.ADMIN_FACULTY],
   },
   {
     icon: "people-outline",
@@ -125,13 +133,7 @@ const AdminMenuItem = [
     link: ROUTES.ADMIN_STUDENTS,
     activeLinks: [ROUTES.ADMIN_STUDENTS],
   },
-  {
-    icon: "school-outline",
-    activeIcon: "school",
-    label: "Faculty",
-    link: ROUTES.ADMIN_FACULTY,
-    activeLinks: [ROUTES.ADMIN_FACULTY],
-  },
+
   {
     icon: "book-outline",
     activeIcon: "book",

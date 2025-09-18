@@ -46,7 +46,7 @@ const TeacherScreen = () => {
 
   const user = useSelector((store) => store.user.user);
 useEffect(() => {
-  socketRef.current = io("http://10.45.213.9:3001", {
+  socketRef.current = io("https://campussync-backened.onrender.com", {
     transports: ["websocket"],
     query: { userId: user.id }, // teacherId sent while connecting
   });
@@ -59,15 +59,6 @@ useEffect(() => {
   socketRef.current.on("update-attendance", (data) => {
     console.log("Attendance update:", data);
 
-    // if (data.proxy) {
-  
-    //   console.log(
-    //     `⚠️ Proxy detected: ${data.studentId} marked for ${data.proxy.name} (${data.proxy.id})`
-    //   );
-    // } else {
-      
-    //   console.log(`✅ Student ${data.studentId} marked present`);
-    // }
     setStudents((prev) =>
     prev.map((s) =>
       s._id === data.studentId
@@ -226,6 +217,7 @@ useEffect(()=>{
         studentId: id,
         status: newStatus, // send the correct toggled status
       });
+console.log(res);
 
       if (res.success) {
         setStudents((prev) =>
@@ -293,58 +285,57 @@ useEffect(()=>{
         />
       </View> */}
 
-        {students && (
-          <ScrollView contentContainerStyle={styles.container}>
-            {students.length === 0 ? (
-              <Text style={styles.noDataText}>No students found</Text>
-            ) : (
-              students.map((student) => (
-                <View key={student._id} style={styles.studentCard}>
-                  {student.profile ? (
-                    <Image
-                      source={{ uri: student.profile }}
-                      style={styles.profile}
-                    />
-                  ) : (
-                    <View
-                      style={[
-                        styles.profile,
-                        { justifyContent: "center", alignItems: "center" },
-                      ]}
-                    >
-                      <Text style={{ color: "#fff" }}>{student.name[0]}</Text>
-                    </View>
-                  )}
-                  <View style={styles.info}>
-                    <Text style={styles.name}>{student.name}</Text>
-     {student.proxy && (
-    <View style={styles.proxyBox}>
-      <Text style={styles.proxyLabel}>⚠️ Proxy for:</Text>
-      <Text style={styles.proxyName}>{student.proxy.name}</Text>
-    </View>
-  )}
-                    <TouchableOpacity
-                      style={[
-                        styles.statusButton,
-                        {
-                          backgroundColor:
-                            student.status === "present"
-                              ? "#4CAF50"
-                              : "#F44336",
-                        },
-                      ]}
-                      onPress={() => toggleStatus(student._id, student.status)}
-                    >
-                      <Text style={styles.statusText}>
-                        {student.status.toUpperCase()}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              ))
+ {students && (
+  <ScrollView
+    style={styles.listWrapper}
+    contentContainerStyle={{ paddingBottom: 30 }}
+  >
+    {students.length === 0 ? (
+      <Text style={styles.emptyText}>No students found</Text>
+    ) : (
+      students.map((student) => (
+        <View key={student._id} style={styles.studentItem}>
+          {student.profile ? (
+            <Image source={{ uri: student.profile }} style={styles.avatar} />
+          ) : (
+            <View style={styles.avatar}>
+              <Text style={{ color: "#fff", fontWeight: "bold" }}>
+                {student.name[0]}
+              </Text>
+            </View>
+          )}
+
+          <View style={styles.studentInfo}>
+            <Text style={styles.studentName}>{student.name}</Text>
+
+            {student.proxy && (
+              <View style={styles.proxyTag}>
+                <Text style={styles.proxyText}>⚠️ Proxy for</Text>
+                <Text style={styles.proxyHighlight}>{student.proxy.name}</Text>
+              </View>
             )}
-          </ScrollView>
-        )}
+
+            <TouchableOpacity
+              style={[
+                styles.statusToggle,
+                {
+                  backgroundColor:
+                    student.status === "present" ? "#28a745" : "#dc3545",
+                },
+              ]}
+              onPress={() => toggleStatus(student._id, student.status)}
+            >
+              <Text style={styles.statusLabel}>
+                {student.status.toUpperCase()}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      ))
+    )}
+  </ScrollView>
+)}
+
       </View>
     </MainLayout>
   );
@@ -354,6 +345,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
+    backgroundColor: "#f8f9fa",
+  },
+  user:{
+    flex: 1,
+    padding: 20,
+    height:"300",
     backgroundColor: "#f8f9fa",
   },
   title: {
@@ -422,71 +419,107 @@ const styles = StyleSheet.create({
     color: "#6c757d",
     textAlign: "center",
   },
-    container: {
-    padding: 12,
+  mainContainer: {
+    flex: 1,
+    backgroundColor: "#f5f7fa",
+    padding: 16,
   },
-  studentCard: {
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: "700",
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#1f2937",
+  },
+  statusBox: {
+    backgroundColor: "#ffffff",
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 16,
+    alignItems: "center",
+    elevation: 2,
+  },
+  tokenBox: {
+    backgroundColor: "#e6f4ea",
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 16,
+    alignItems: "center",
+  },
+  actionButton: {
+    marginVertical: 8,
+  },
+  listWrapper: {
+    flex: 1,
+    marginTop: 10,
+  },
+  studentItem: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: "#ffffff",
     borderRadius: 12,
     padding: 12,
-    marginBottom: 10,
+    marginBottom: 12,
     shadowColor: "#000",
+    shadowOpacity: 0.05,
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 3,
+    elevation: 2,
   },
-  profile: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: "#888",
-    marginRight: 12,
+  avatar: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: "#6b7280",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 14,
   },
-  info: {
+  studentInfo: {
     flex: 1,
   },
-  name: {
+  studentName: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#333",
+    color: "#111827",
   },
-  proxyBox: {
+  proxyTag: {
     marginTop: 4,
-    paddingVertical: 4,
+    paddingVertical: 3,
     paddingHorizontal: 8,
-    borderRadius: 8,
-    backgroundColor: "#FFF3CD", // soft yellow
+    borderRadius: 6,
+    backgroundColor: "#fff3cd",
     borderWidth: 1,
-    borderColor: "#FFEEBA",
+    borderColor: "#ffeeba",
     alignSelf: "flex-start",
   },
-  proxyLabel: {
+  proxyText: {
     fontSize: 12,
     color: "#856404",
     fontWeight: "500",
   },
-  proxyName: {
+  proxyHighlight: {
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "700",
     color: "#856404",
   },
-  statusButton: {
+  statusToggle: {
     marginTop: 8,
     paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     borderRadius: 8,
     alignSelf: "flex-start",
   },
-  statusText: {
-    color: "#fff",
+  statusLabel: {
+    fontSize: 13,
     fontWeight: "600",
+    color: "#fff",
+    letterSpacing: 1,
   },
-  noDataText: {
+  emptyText: {
     textAlign: "center",
-    color: "#777",
+    color: "#6b7280",
+    fontSize: 15,
     marginTop: 20,
   },
 });

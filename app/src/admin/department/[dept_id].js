@@ -1,14 +1,287 @@
 import MainLayout from "@components/Layouts/MainLayout";
-import { Text, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import {
+  Alert,
+  Linking,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { getDepartmentById } from "../../../Actions/Controllers/DepartmentController";
+import { getAllTeachers } from "../../../Actions/Controllers/TeacherController";
 
-const DepartmentDetails = () => {
+const DepartmentDetail = () => {
+  const { dept_id, edit } = useLocalSearchParams();
+  const [department, setDepartment] = useState({});
+  const [teacher , setTeacher] = useState([])
+  const [isEditing, setIsEditing] = useState(edit === "true");
+
+  const handleCall = (phone) => {
+    if (!phone) return Alert.alert("Phone number not available");
+    Linking.openURL(`tel:${phone}`).catch(() =>
+      Alert.alert("Error opening dialer")
+    );
+  };
+
+  const handleEmail = (email) => {
+    if (!email) return Alert.alert("Email not available");
+    Linking.openURL(`mailto:${email}`).catch(() =>
+      Alert.alert("Error opening mail client")
+    );
+  };
+
+  const handleSave = () => {
+    console.log("Updated Department:", department);
+    setIsEditing(false);
+    Alert.alert("Success", "Department updated successfully!");
+  };
+
+  useEffect(() => {
+    const getDepartments = async () => {
+      const res = await getDepartmentById(dept_id);
+      console.log(res);
+      if (res.success) {
+        setDepartment(res.data);
+      }
+    };
+    if (dept_id) getDepartments();
+  }, [dept_id]);
+
+  useEffect(()=>{
+        const getTeachers = async () => {
+      const res = await getAllTeachers({key:'deptId' , value:department._id});
+      console.log(res);
+      if (res.success) {
+        setTeacher(res.data);
+      }
+    };
+    if (isEditing) getTeachers();
+
+  },[isEditing])
+
   return (
-    <MainLayout title={"Department Details"}>
-      <View>
-        <Text>DepartmentDetails</Text>
+    <MainLayout title ={department.code}>
+      <View style={styles.container}>
+        <View style={styles.card}>
+          {/* Header */}
+          <View style={styles.headerRow}>
+            {isEditing ? (
+              <TextInput
+                style={styles.inputTitle}
+                value={department.name}
+                onChangeText={(text) =>
+                  setDepartment({ ...department, name: text })
+                }
+              />
+            ) : (
+              <Text style={styles.name}>{department.name}</Text>
+            )}
+
+            <View
+              style={[
+                styles.statusBadge,
+                department.status === "active"
+                  ? styles.activeBadge
+                  : styles.inactiveBadge,
+              ]}
+            >
+              <Text style={styles.statusText}>
+                {department.status?.toUpperCase() ?? "N/A"}
+              </Text>
+            </View>
+          </View>
+
+          {isEditing ? (
+            <TextInput
+              style={styles.input}
+              value={department.code}
+              onChangeText={(text) =>
+                setDepartment({ ...department, code: text })
+              }
+              placeholder="Department Code"
+            />
+          ) : (
+            <Text style={styles.code}>Code: {department.code}</Text>
+          )}
+
+          {/* Teachers + Students */}
+          <View style={styles.row}>
+            <Text style={styles.count}>
+              👨‍🏫 {department.teacherCount} Teachers
+            </Text>
+            <Text style={styles.count}>
+              🎓 {department.studentCount} Students
+            </Text>
+          </View>
+
+          {/* HOD */}
+          <View style={styles.row}>
+            <Text style={styles.label}>HOD:</Text>
+            {isEditing ? (
+              <TextInput
+                style={styles.inputFlex}
+                value={department.hod?.name}
+                onChangeText={(text) =>
+                  setDepartment({ ...department, hod: { name: text } })
+                }
+                placeholder="HOD Name"
+              />
+            ) : (
+              <Text style={styles.hodName}>
+                {department.hod?.name ?? "N/A"}
+              </Text>
+            )}
+          </View>
+
+          {/* Contacts */}
+          {isEditing ? (
+            <>
+              <TextInput
+                style={styles.input}
+                value={department.contactEmail}
+                onChangeText={(text) =>
+                  setDepartment({ ...department, contactEmail: text })
+                }
+                placeholder="Contact Email"
+              />
+              <TextInput
+                style={styles.input}
+                value={department.contactPhone}
+                onChangeText={(text) =>
+                  setDepartment({ ...department, contactPhone: text })
+                }
+                placeholder="Contact Phone"
+              />
+            </>
+          ) : (
+            <>
+              <TouchableOpacity
+                onPress={() => handleEmail(department.contactEmail)}
+              >
+                <Text style={styles.contact}>
+                  📧 {department.contactEmail ?? "N/A"}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => handleCall(department.contactPhone)}
+              >
+                <Text style={styles.contact}>
+                  📞 {department.contactPhone ?? "N/A"}
+                </Text>
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+
+        {/* Action Button */}
+        {isEditing ? (
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <Text style={styles.editText}>💾 Save Changes</Text>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            style={styles.editButton}
+            onPress={() => setIsEditing(true)}
+          >
+            <Text style={styles.editText}>✏️ Edit Department</Text>
+          </TouchableOpacity>
+        )}
       </View>
     </MainLayout>
   );
 };
 
-export default DepartmentDetails;
+export default DepartmentDetail;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F3F4F6",
+    padding: 16,
+  },
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 14,
+    padding: 18,
+    shadowColor: "#000",
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 6,
+  },
+  name: { fontSize: 22, fontWeight: "700", color: "#0F172A", flex: 1 },
+  code: { fontSize: 14, color: "#64748B", marginBottom: 12 },
+
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 6,
+  },
+  label: { fontSize: 14, color: "#6B7280", fontWeight: "600", marginRight: 6 },
+  hodName: { fontSize: 16, color: "#111827", fontWeight: "600" },
+
+  count: { fontSize: 15, color: "#1F2937", marginRight: 16 },
+
+  contact: { fontSize: 14, color: "#374151", marginVertical: 6 },
+
+  statusBadge: {
+    borderRadius: 20,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+  },
+  activeBadge: { backgroundColor: "#DCFCE7" },
+  inactiveBadge: { backgroundColor: "#FEE2E2" },
+  statusText: { fontSize: 13, fontWeight: "700", color: "#111827" },
+
+  editButton: {
+    backgroundColor: "#2563EB",
+    borderRadius: 12,
+    marginTop: 20,
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  saveButton: {
+    backgroundColor: "#16A34A",
+    borderRadius: 12,
+    marginTop: 20,
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  editText: { color: "#fff", fontWeight: "700", fontSize: 16 },
+
+  input: {
+    borderWidth: 1,
+    borderColor: "#CBD5E1",
+    borderRadius: 8,
+    padding: 10,
+    fontSize: 14,
+    marginVertical: 6,
+    color: "#111827",
+  },
+  inputFlex: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: "#CBD5E1",
+    borderRadius: 8,
+    padding: 8,
+    fontSize: 14,
+    color: "#111827",
+  },
+  inputTitle: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#111827",
+    borderBottomWidth: 1,
+    borderColor: "#CBD5E1",
+    flex: 1,
+    marginRight: 10,
+  },
+});

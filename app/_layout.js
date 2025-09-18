@@ -38,6 +38,10 @@ export default function RootLayout() {
             options={{ headerShown: false, title: "Department details" }}
           />
           <Stack.Screen
+            name="src/admin/department/new"
+            options={{ headerShown: false, title: "Add Department" }}
+          />
+          <Stack.Screen
             name="src/admin/dashboard"
             options={{ headerShown: false, title: "Dashboard" }}
           />

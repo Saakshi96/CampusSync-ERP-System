@@ -24,10 +24,7 @@ const routerNameRaw = useRoute().name;
 const routerName = routerNameRaw.replace(/\/index$/, "");
   useEffect(() => {
     if (!menuItems) return;  
-      
     const isValid = menuItems.some((item) => item.activeLinks.includes(routerName));    
-  
-
     if (!isValid && routerName!='index' ) {
       router.push(menuItems[0].link); 
     }
@@ -64,17 +61,12 @@ const routerName = routerNameRaw.replace(/\/index$/, "");
   };
 
   const handleUrl = (url) => {
+    console.log(url);
+    
     closeMobileSidebar();    
     if (url) router.push(url);
   };
 
-  const normalizeGoogleProfile = (url) => {
-    if (!url) return null;
-    if (url.includes("=s")) {
-      return url.split("=")[0] + "=s256-c";
-    }
-    return url + "=s256-c";
-  };
 
   return (
     <Animated.View

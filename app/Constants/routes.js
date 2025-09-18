@@ -1,7 +1,7 @@
 // src/constants/routes.js
 export const ROUTES = {
   HOME: "/",
-  LOGIN: "src/auth/login",
+  LOGIN:  "src/auth/login",
   LOGOUT: "src/auth/logout",
   FORGET: "src/auth/forget",
 
@@ -24,4 +24,5 @@ export const ROUTES = {
   ADMIN_DASHBOARD: "src/admin/dashboard",
   ADMIN_DEPARTMENTS: "src/admin/department",
   ADMIN_DEPARTMENTS_VIEW: "src/admin/department/[dept_id]",
+  ADMIN_DEPARTMENTS_NEW:"src/admin/department/new"
 };
