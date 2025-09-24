@@ -24,6 +24,9 @@ const routerNameRaw = useRoute().name;
 const routerName = routerNameRaw.replace(/\/index$/, "");
   useEffect(() => {
     if (!menuItems) return;  
+    console.log(routerName);
+    return
+    
     const isValid = menuItems.some((item) => item.activeLinks.includes(routerName));    
     if (!isValid && routerName!='index' ) {
       router.push(menuItems[0].link); 

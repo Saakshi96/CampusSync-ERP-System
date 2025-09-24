@@ -29,7 +29,13 @@ export default function RootLayout() {
           />
 
           {/* ADMIN */}
+
           <Stack.Screen
+            name="src/admin/dashboard"
+            options={{ headerShown: false, title: "Dashboard" }}
+          />
+
+           <Stack.Screen
             name="src/admin/department/index"
             options={{ headerShown: false, title: "Department" }}
           />
@@ -41,9 +47,45 @@ export default function RootLayout() {
             name="src/admin/department/new"
             options={{ headerShown: false, title: "Add Department" }}
           />
+
           <Stack.Screen
-            name="src/admin/dashboard"
-            options={{ headerShown: false, title: "Dashboard" }}
+            name="src/admin/faculty/index"
+            options={{ headerShown: false, title: "Faculty" }}
+          />
+          <Stack.Screen
+            name="src/admin/faculty/[faculty_id]"
+            options={{ headerShown: false, title: "Faculty Details" }}
+          />
+          <Stack.Screen
+            name="src/admin/faculty/new"
+            options={{ headerShown: false, title: "Add Faculty" }}
+          />
+
+
+          <Stack.Screen
+            name="src/admin/scheme/index"
+            options={{ headerShown: false, title: "Scheme" }}
+          />
+          <Stack.Screen
+            name="src/admin/scheme/[scheme_id]"
+            options={{ headerShown: false, title: "Scheme Details" }}
+          />
+          <Stack.Screen
+            name="src/admin/scheme/create"
+            options={{ headerShown: false, title: "Add Scheme" }}
+          />
+
+          <Stack.Screen
+            name="src/admin/student/index"
+            options={{ headerShown: false, title: "Student" }}
+          />
+          <Stack.Screen
+            name="src/admin/studemt/[student_id]"
+            options={{ headerShown: false, title: "Student Details" }}
+          />
+          <Stack.Screen
+            name="src/admin/student/create"
+            options={{ headerShown: false, title: "Add Student" }}
           />
 
 

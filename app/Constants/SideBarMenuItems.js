@@ -123,15 +123,15 @@ const AdminMenuItem = [
     icon: "school-outline",
     activeIcon: "school",
     label: "Faculty",
-    link: ROUTES.ADMIN_FACULTY,
-    activeLinks: [ROUTES.ADMIN_FACULTY],
+    link: ROUTES.ADMIN_FACULTYS,
+    activeLinks: [ROUTES.ADMIN_FACULTYS ,ROUTES.ADMIN_FACULTYS_VIEW , ROUTES.ADMIN_FACULTYS_NEW],
   },
   {
     icon: "people-outline",
     activeIcon: "people",
     label: "Students",
-    link: ROUTES.ADMIN_STUDENTS,
-    activeLinks: [ROUTES.ADMIN_STUDENTS],
+    link: ROUTES.ADMIN_STUDENT_LIST,
+    activeLinks: [ROUTES.ADMIN_STUDENT_LIST, ROUTES.ADMIN_STUDENT_VIEW , ROUTES.ADMIN_STUDENT_NEW  ],
   },
 
   {
@@ -139,7 +139,7 @@ const AdminMenuItem = [
     activeIcon: "book",
     label: "Courses / Scheme",
     link: ROUTES.ADMIN_SCHEME,
-    activeLinks: [],
+    activeLinks: [ROUTES.ADMIN_SCHEME, ROUTES.ADMIN_SCHEMES_VIEW , ROUTES.ADMIN_SCHEMES_NEW ],
   },
   {
     icon: "calendar-outline",
@@ -180,6 +180,6 @@ const AdminMenuItem = [
 
 export const getMenuItems = (role) => {
   if (role == "student") return StudentMenuItems;
-  if (role == "teacher") return TeacherMenuItems;
+  if (role == "faculty") return TeacherMenuItems;
   if (role == "admin") return AdminMenuItem;
 };

@@ -21,8 +21,23 @@ export const ROUTES = {
   FACULTY_LECTURE_ATTENDENCE:'src/faculty/attendence/[lecture_id]',
 
 
+
+
+
   ADMIN_DASHBOARD: "src/admin/dashboard",
   ADMIN_DEPARTMENTS: "src/admin/department",
   ADMIN_DEPARTMENTS_VIEW: "src/admin/department/[dept_id]",
-  ADMIN_DEPARTMENTS_NEW:"src/admin/department/new"
+  ADMIN_DEPARTMENTS_NEW:"src/admin/department/new",
+
+  ADMIN_FACULTYS: "src/admin/faculty",
+  ADMIN_FACULTYS_VIEW: "src/admin/faculty/[faculty_id]",
+  ADMIN_FACULTYS_NEW:"src/admin/faculty/new",
+
+  ADMIN_SCHEME: "src/admin/scheme",
+  ADMIN_SCHEMES_VIEW: "src/admin/scheme/[scheme_id]",
+  ADMIN_SCHEMES_NEW:"src/admin/scheme/create",
+
+  ADMIN_STUDENT_LIST: "src/admin/student",
+  ADMIN_STUDENT_VIEW: "src/admin/student/[student_id]",
+  ADMIN_STUDENT_NEW:"src/admin/student/create"
 };

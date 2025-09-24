@@ -10,13 +10,18 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { getDepartmentById } from "../../../Actions/Controllers/DepartmentController";
-import { getAllTeachers } from "../../../Actions/Controllers/TeacherController";
+import {
+  getDepartmentById,
+  updateDepartment,
+} from "../../../Actions/Controllers/DepartmentController";
+import { getAllFaculties } from "../../../Actions/Controllers/FacultyController";
+import Picker from "../../../Components/UI/Picker";
 
 const DepartmentDetail = () => {
   const { dept_id, edit } = useLocalSearchParams();
   const [department, setDepartment] = useState({});
-  const [teacher , setTeacher] = useState([])
+  const [originalDepartment, setOriginalDepartment] = useState({});
+  const [teacher, setTeacher] = useState([]);
   const [isEditing, setIsEditing] = useState(edit === "true");
 
   const handleCall = (phone) => {
@@ -33,37 +38,70 @@ const DepartmentDetail = () => {
     );
   };
 
-  const handleSave = () => {
-    console.log("Updated Department:", department);
-    setIsEditing(false);
-    Alert.alert("Success", "Department updated successfully!");
+
+  const getUpdatedFields = (original, current) => {
+    const updated = {};
+    for (const key in current) {
+      if (typeof current[key] === "object" && current[key] !== null) {
+        if (JSON.stringify(current[key]) !== JSON.stringify(original[key])) {
+          updated[key] = current[key];
+        }
+      } else if (current[key] !== original[key]) {
+        updated[key] = current[key];
+      }
+    }
+    return updated;
+  };
+
+  const handleSave = async () => {
+    const updatedFields = getUpdatedFields(originalDepartment, department);
+
+    if (Object.keys(updatedFields).length === 0) {
+      Alert.alert("No changes made.");
+      return;
+    }
+
+    try {
+      const res = await updateDepartment(dept_id, updatedFields);
+      if (res.success) {
+        Alert.alert("Success", "Department updated successfully!");
+        setOriginalDepartment(department); // update baseline
+        setIsEditing(false);
+      } else {
+        Alert.alert("Error", res.message || "Failed to update department.");
+      }
+    } catch (err) {
+      console.error("Update error:", err);
+      Alert.alert("Error", "An unexpected error occurred.");
+    }
   };
 
   useEffect(() => {
     const getDepartments = async () => {
       const res = await getDepartmentById(dept_id);
-      console.log(res);
       if (res.success) {
         setDepartment(res.data);
+        setOriginalDepartment(res.data); 
       }
     };
     if (dept_id) getDepartments();
   }, [dept_id]);
 
-  useEffect(()=>{
-        const getTeachers = async () => {
-      const res = await getAllTeachers({key:'deptId' , value:department._id});
-      console.log(res);
+  useEffect(() => {
+    const getTeachers = async () => {
+      const res = await getAllFaculties({
+        key: "deptId",
+        value: department._id,
+      });
       if (res.success) {
         setTeacher(res.data);
       }
     };
-    if (isEditing) getTeachers();
-
-  },[isEditing])
+    if (isEditing && department._id) getTeachers();
+  }, [isEditing, department]);
 
   return (
-    <MainLayout title ={department.code}>
+    <MainLayout title={department.code}>
       <View style={styles.container}>
         <View style={styles.card}>
           {/* Header */}
@@ -121,13 +159,23 @@ const DepartmentDetail = () => {
           <View style={styles.row}>
             <Text style={styles.label}>HOD:</Text>
             {isEditing ? (
-              <TextInput
-                style={styles.inputFlex}
-                value={department.hod?.name}
-                onChangeText={(text) =>
-                  setDepartment({ ...department, hod: { name: text } })
-                }
-                placeholder="HOD Name"
+              <Picker
+                style={styles.designationInput}
+                options={teacher.map((t) => ({
+                  label: t.name,
+                  value: t.id,
+                }))}
+                selectedValue={department.hod?.id}
+                onValueChange={(value) => {
+                  const selectedTeacher = teacher.find((t) => t.id === value);
+                  setDepartment({
+                    ...department,
+                    hod: {
+                      id: selectedTeacher.id,
+                      name: selectedTeacher.name,
+                    },
+                  });
+                }}
               />
             ) : (
               <Text style={styles.hodName}>
@@ -219,7 +267,6 @@ const styles = StyleSheet.create({
   },
   name: { fontSize: 22, fontWeight: "700", color: "#0F172A", flex: 1 },
   code: { fontSize: 14, color: "#64748B", marginBottom: 12 },
-
   row: {
     flexDirection: "row",
     alignItems: "center",
@@ -227,11 +274,8 @@ const styles = StyleSheet.create({
   },
   label: { fontSize: 14, color: "#6B7280", fontWeight: "600", marginRight: 6 },
   hodName: { fontSize: 16, color: "#111827", fontWeight: "600" },
-
   count: { fontSize: 15, color: "#1F2937", marginRight: 16 },
-
   contact: { fontSize: 14, color: "#374151", marginVertical: 6 },
-
   statusBadge: {
     borderRadius: 20,
     paddingVertical: 4,
@@ -240,7 +284,6 @@ const styles = StyleSheet.create({
   activeBadge: { backgroundColor: "#DCFCE7" },
   inactiveBadge: { backgroundColor: "#FEE2E2" },
   statusText: { fontSize: 13, fontWeight: "700", color: "#111827" },
-
   editButton: {
     backgroundColor: "#2563EB",
     borderRadius: 12,
@@ -256,7 +299,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   editText: { color: "#fff", fontWeight: "700", fontSize: 16 },
-
   input: {
     borderWidth: 1,
     borderColor: "#CBD5E1",
@@ -264,15 +306,6 @@ const styles = StyleSheet.create({
     padding: 10,
     fontSize: 14,
     marginVertical: 6,
-    color: "#111827",
-  },
-  inputFlex: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: "#CBD5E1",
-    borderRadius: 8,
-    padding: 8,
-    fontSize: 14,
     color: "#111827",
   },
   inputTitle: {
