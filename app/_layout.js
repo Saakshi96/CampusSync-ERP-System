@@ -11,7 +11,7 @@ export default function RootLayout() {
         <Stack>
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen
-            name="src/auth/login"
+            name="/auth/login"
             options={{ headerShown: false, title: "Login" }}
           />
           <Stack.Screen
@@ -60,7 +60,7 @@ export default function RootLayout() {
             name="src/admin/faculty/new"
             options={{ headerShown: false, title: "Add Faculty" }}
           />
-
+          
 
           <Stack.Screen
             name="src/admin/scheme/index"
@@ -80,12 +80,25 @@ export default function RootLayout() {
             options={{ headerShown: false, title: "Student" }}
           />
           <Stack.Screen
-            name="src/admin/studemt/[student_id]"
+            name="src/admin/student/[student_id]"
             options={{ headerShown: false, title: "Student Details" }}
           />
           <Stack.Screen
             name="src/admin/student/create"
             options={{ headerShown: false, title: "Add Student" }}
+          />
+
+          <Stack.Screen
+            name="src/admin/room/index"
+            options={{ headerShown: false, title: "Rooms" }}
+          />
+          <Stack.Screen
+            name="src/admin/room/[room_id]"
+            options={{ headerShown: false, title: "Room Details" }}
+          />
+          <Stack.Screen
+            name="src/admin/room/add"
+            options={{ headerShown: false, title: "Add Room" }}
           />
 
 
@@ -117,6 +130,27 @@ export default function RootLayout() {
             options={{ headerShown: false, title: "Dashboard" }}
           />
 
+
+
+          <Stack.Screen
+            name="src/faculty/faculty/index"
+            options={{ headerShown: false, title: "Faculty" }}
+          />
+          <Stack.Screen
+            name="src/faculty/faculty/[faculty_id]"
+            options={{ headerShown: false, title: "Faculty Details" }}
+            />
+
+
+          <Stack.Screen
+            name="src/faculty/student/index"
+            options={{ headerShown: false, title: "Student" }}
+          />
+          <Stack.Screen
+            name="src/faculty/student/[student_id]"
+            options={{ headerShown: false, title: "Student Details" }}
+            />
+
           <Stack.Screen
             name="src/faculty/attendence/index"
             options={{ headerShown: false, title: "Attendence Data" }}
@@ -135,14 +169,14 @@ export default function RootLayout() {
             name="src/screens/StudentScreen"
             options={{ headerShown: false, title: "Student Portal" }}
           />
-          <Stack.Screen
+          {/* <Stack.Screen
             name="src/dashboard"
             options={{
               headerShown: false,
               title: "Student Portal",
               animation: "none",
             }}
-          />
+          /> */}
         </Stack>
       </NetworkProvider>
     </Provider>

@@ -15,7 +15,7 @@ import { sessionExpiredAlert } from "../../Constants/Alerts";
 import ResponsiveDashboardLayout from "../Layouts/DashboardLayout";
 
 const MAX_RETRIES = 3;
-const RETRY_DELAY = 10000; // 10 sec
+const RETRY_DELAY = 10000;
 
 const MainLayout = ({
   children,
@@ -32,7 +32,7 @@ const MainLayout = ({
       try {
         const hasTokens = await checkTokens();
         if (!hasTokens) {
-          dispatch(setVerified(false));
+          dispatch(setVerified(false));          
           router.replace(ROUTES.LOGIN);
           return;
         }
@@ -42,7 +42,11 @@ const MainLayout = ({
           retryCount.current = 0;
           if (res.data?.isVerified) {
             dispatch(setVerified(res.data?.isVerified));
-            dispatch(setUserProfile(res.data?.user))
+            dispatch(setUserProfile(res.data?.user));
+
+            if (res.data?.user.isDeviceVerified == false  && res.data?.user.role === "student") {
+              return router.push("/src/verification/device");
+            }
           }
         } else if (res.status === 500) {
           if (retryCount.current < MAX_RETRIES) {
@@ -52,9 +56,8 @@ const MainLayout = ({
           } else {
             serverBusyAlert();
           }
-        }
-        else{
-          sessionExpiredAlert()
+        } else {
+          sessionExpiredAlert();
         }
       } catch (err) {
         console.log("Error verifying:", err);
@@ -68,7 +71,6 @@ const MainLayout = ({
       }
     };
 
-
     if (!isConnected && !isChecking) {
       showNonternetAlert();
     }
@@ -76,7 +78,6 @@ const MainLayout = ({
     if (isConnected) {
       verifyTokens();
     }
-    
 
     if (Platform.OS === "web") {
       const prevTitle = document.title;
@@ -90,7 +91,7 @@ const MainLayout = ({
   return (
     <LoaderWrapper
       loading={!isUserVerified || loading}
-      status={isUserVerified?status:200}
+      status={isUserVerified ? status : 200}
     >
       <ResponsiveDashboardLayout title={title}>
         {isUserVerified ? children : null}

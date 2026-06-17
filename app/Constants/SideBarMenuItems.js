@@ -7,14 +7,14 @@ const StudentMenuItems = [
     label: "Dashboard",
     active: true,
     link: ROUTES.STUDENT_DASHBOARD,
-    activeLinks: [ROUTES.STUDENT_DASHBOARD ],
+    activeLinks: [ROUTES.STUDENT_DASHBOARD],
   },
   {
     icon: "analytics-outline",
     activeIcon: "analytics",
     label: "Attendance",
-    link:ROUTES.STUDENT_ATTENDENCE,
-    activeLinks: [ROUTES.STUDENT_ATTENDENCE , ROUTES.STUDENT_LECTURE_ATTENDENCE] ,
+    link: ROUTES.STUDENT_ATTENDENCE,
+    activeLinks: [ROUTES.STUDENT_ATTENDENCE, ROUTES.STUDENT_LECTURE_ATTENDENCE],
   },
   {
     icon: "calendar-outline",
@@ -62,7 +62,7 @@ const StudentMenuItems = [
     icon: "settings-outline",
     activeIcon: "settings",
     label: "Settings",
-    link:ROUTES.STUDENT_DEVICE_VERIFICATION,
+    link: ROUTES.STUDENT_DEVICE_VERIFICATION,
     activeLinks: [ROUTES.STUDENT_DEVICE_VERIFICATION],
   },
   {
@@ -79,37 +79,105 @@ const TeacherMenuItems = [
     activeIcon: "home",
     label: "Dashboard",
     active: true,
-    link:ROUTES.FACULTY_DASHBOARD,
-      activeLinks: [ROUTES.FACULTY_DASHBOARD],
+    link: ROUTES.FACULTY_DASHBOARD,
+    activeLinks: [ROUTES.FACULTY_DASHBOARD],
   },
-    {
+  {
     icon: "analytics-outline",
     activeIcon: "analytics",
     label: "Attendance",
-    link:ROUTES.FACULTY_ATTENDENCE,
-    activeLinks: [ROUTES.FACULTY_ATTENDENCE , ROUTES.FACULTY_LECTURE_ATTENDENCE] ,
+    link: ROUTES.FACULTY_ATTENDENCE,
+    activeLinks: [ROUTES.FACULTY_ATTENDENCE, ROUTES.FACULTY_LECTURE_ATTENDENCE],
   },
-  { icon: "analytics-outline", activeIcon: "analytics", label: "Analytics" ,  activeLinks: [],},
-  { icon: "settings-outline", activeIcon: "settings", label: "Settings" ,  activeLinks: [],},
+  {
+    icon: "school-outline", // students icon (graduation/learning)
+    activeIcon: "school",
+    label: "Students",
+    link: ROUTES.FACULTY_STUDENT_LIST,
+    activeLinks: [ROUTES.FACULTY_STUDENT_LIST, ROUTES.FACULTY_STUDENT_VIEW],
+  },
+  {
+    icon: "analytics-outline",
+    activeIcon: "analytics",
+    label: "Analytics",
+    activeLinks: [],
+  },
+  {
+    icon: "settings-outline",
+    activeIcon: "settings",
+    label: "Settings",
+    activeLinks: [],
+  },
   {
     icon: "log-out-outline",
     activeIcon: "log-out",
     label: "Logout",
     link: ROUTES.LOGOUT,
-      activeLinks: [],
+    activeLinks: [],
+  },
+];
+const HOD_MenuItems = [
+  {
+    icon: "home-outline",
+    activeIcon: "home",
+    label: "Dashboard",
+    active: true,
+    link: ROUTES.FACULTY_DASHBOARD,
+    activeLinks: [ROUTES.FACULTY_DASHBOARD],
+  },
+  {
+    icon: "people-outline", // faculty icon (group of people)
+    activeIcon: "people",
+    label: "Faculty",
+    link: ROUTES.FACULTYS,
+    activeLinks: [ROUTES.FACULTYS, ROUTES.FACULTYS_VIEW],
+  },
+  {
+    icon: "school-outline", // students icon (graduation/learning)
+    activeIcon: "school",
+    label: "Students",
+    link: ROUTES.FACULTY_STUDENT_LIST,
+    activeLinks: [ROUTES.FACULTY_STUDENT_LIST, ROUTES.FACULTY_STUDENT_VIEW],
+  },
+
+  {
+    icon: "analytics-outline",
+    activeIcon: "analytics",
+    label: "Attendance",
+    link: ROUTES.FACULTY_ATTENDENCE,
+    activeLinks: [ROUTES.FACULTY_ATTENDENCE, ROUTES.FACULTY_LECTURE_ATTENDENCE],
+  },
+  {
+    icon: "analytics-outline",
+    activeIcon: "analytics",
+    label: "Analytics",
+    activeLinks: [],
+  },
+  {
+    icon: "settings-outline",
+    activeIcon: "settings",
+    label: "Settings",
+    activeLinks: [],
+  },
+  {
+    icon: "log-out-outline",
+    activeIcon: "log-out",
+    label: "Logout",
+    link: ROUTES.LOGOUT,
+    activeLinks: [],
   },
 ];
 
 const AdminMenuItem = [
   {
-    icon: "home-outline",
-    activeIcon: "home",
+    icon: "speedometer-outline", // dashboard icon
+    activeIcon: "speedometer",
     label: "Dashboard",
     link: ROUTES.ADMIN_DASHBOARD,
     activeLinks: [ROUTES.ADMIN_DASHBOARD],
   },
   {
-    icon: "business-outline",
+    icon: "business-outline", // department / building
     activeIcon: "business",
     label: "Departments",
     link: ROUTES.ADMIN_DEPARTMENTS,
@@ -119,58 +187,80 @@ const AdminMenuItem = [
       ROUTES.ADMIN_DEPARTMENTS_NEW,
     ],
   },
-    {
-    icon: "school-outline",
+  {
+    icon: "school-outline", // classroom icon
     activeIcon: "school",
+    label: "Class Rooms",
+    link: ROUTES.ADMIN_ROOM_LIST,
+    activeLinks: [
+      ROUTES.ADMIN_ROOM_LIST,
+      ROUTES.ADMIN_ROOM_VIEW,
+      ROUTES.ADMIN_ROOM_NEW,
+    ],
+  },
+  {
+    icon: "people-outline", // faculty icon (group of people)
+    activeIcon: "people",
     label: "Faculty",
     link: ROUTES.ADMIN_FACULTYS,
-    activeLinks: [ROUTES.ADMIN_FACULTYS ,ROUTES.ADMIN_FACULTYS_VIEW , ROUTES.ADMIN_FACULTYS_NEW],
+    activeLinks: [
+      ROUTES.ADMIN_FACULTYS,
+      ROUTES.ADMIN_FACULTYS_VIEW,
+      ROUTES.ADMIN_FACULTYS_NEW,
+    ],
   },
   {
-    icon: "people-outline",
-    activeIcon: "people",
+    icon: "school-outline", // students icon (graduation/learning)
+    activeIcon: "school",
     label: "Students",
     link: ROUTES.ADMIN_STUDENT_LIST,
-    activeLinks: [ROUTES.ADMIN_STUDENT_LIST, ROUTES.ADMIN_STUDENT_VIEW , ROUTES.ADMIN_STUDENT_NEW  ],
+    activeLinks: [
+      ROUTES.ADMIN_STUDENT_LIST,
+      ROUTES.ADMIN_STUDENT_VIEW,
+      ROUTES.ADMIN_STUDENT_NEW,
+    ],
   },
-
   {
-    icon: "book-outline",
+    icon: "book-outline", // courses / scheme
     activeIcon: "book",
     label: "Courses / Scheme",
     link: ROUTES.ADMIN_SCHEME,
-    activeLinks: [ROUTES.ADMIN_SCHEME, ROUTES.ADMIN_SCHEMES_VIEW , ROUTES.ADMIN_SCHEMES_NEW ],
+    activeLinks: [
+      ROUTES.ADMIN_SCHEME,
+      ROUTES.ADMIN_SCHEMES_VIEW,
+      ROUTES.ADMIN_SCHEMES_NEW,
+    ],
   },
   {
-    icon: "calendar-outline",
+    icon: "calendar-outline", // timetable
     activeIcon: "calendar",
     label: "Timetable",
     link: ROUTES.ADMIN_TIMETABLE,
     activeLinks: [],
   },
   {
-    icon: "checkbox-outline",
-    activeIcon: "checkbox",
+    icon: "checkmark-done-outline", // attendance
+    activeIcon: "checkmark-done",
     label: "Attendance",
     link: ROUTES.ADMIN_ATTENDANCE,
     activeLinks: [],
   },
   {
-    icon: "stats-chart-outline",
+    icon: "stats-chart-outline", // analytics
     activeIcon: "stats-chart",
     label: "Analytics",
     link: ROUTES.ADMIN_ANALYTICS,
     activeLinks: [],
   },
   {
-    icon: "settings-outline",
+    icon: "settings-outline", // settings
     activeIcon: "settings",
     label: "Settings",
     link: ROUTES.ADMIN_SETTINGS,
     activeLinks: [],
   },
   {
-    icon: "log-out-outline",
+    icon: "log-out-outline", // logout
     activeIcon: "log-out",
     label: "Logout",
     link: ROUTES.LOGOUT,
@@ -178,8 +268,12 @@ const AdminMenuItem = [
   },
 ];
 
-export const getMenuItems = (role) => {
+export const getMenuItems = (role, designation) => {
   if (role == "student") return StudentMenuItems;
-  if (role == "faculty") return TeacherMenuItems;
+  if (role == "faculty") {
+    if (designation && designation.toLowerCase() === "hod")
+      return HOD_MenuItems;
+    return TeacherMenuItems;
+  }
   if (role == "admin") return AdminMenuItem;
 };

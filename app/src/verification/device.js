@@ -1,24 +1,24 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    Dimensions,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import DeviceInfo from "react-native-device-info";
 import { verifyDeviceAPI } from "../../Actions/Controllers/verificationController";
-import MainLayout from "../../Components/Layouts/MainLayout";
+// import MainLayout from "../../Components/Layouts/MainLayout";
 import { SystemAlert } from "../../Constants/SystemAlert";
 
 export default function DeviceVerificationPage() {
     const [stauts, setStatus] = useState(null)
     const [loading, setLoading] = useState(false)
   useEffect(() => {
-    if (Platform.OS == "web") {
+    if (Platform.OS == "web") {      
       router.push("/");
     }
   }, [Platform.OS]);
@@ -59,7 +59,7 @@ export default function DeviceVerificationPage() {
   };
 
   return (
-    <MainLayout title="Verify Device" loading={loading} status={stauts}>
+    // <MainLayout title="Verify Device" loading={loading} status={stauts}>
       <View style={styles.page}>
         <ScrollView
           contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
@@ -101,7 +101,7 @@ export default function DeviceVerificationPage() {
           </View>
         </ScrollView>
       </View>
-    </MainLayout>
+    // </MainLayout>
   );
 }
 

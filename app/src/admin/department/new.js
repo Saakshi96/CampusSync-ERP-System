@@ -1,7 +1,7 @@
-import { SystemAlert } from "@constants/SystemAlert";
-
 import MainLayout from "@components/Layouts/MainLayout";
 import Picker from "@components/UI/Picker";
+import { SystemAlert } from "@constants/SystemAlert";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -14,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { addDepartment } from "../../../Actions/Controllers/DepartmentController";
+import { ROUTES } from "../../../Constants/routes";
 import { departmentSchema } from "../../../schema/addDepartmentSchema";
 
 const AddDepartment = () => {
@@ -44,6 +45,7 @@ const AddDepartment = () => {
           contactPhone: "",
           status: "active",
         });
+        router.push(ROUTES.ADMIN_DEPARTMENTS);
       } else {
         SystemAlert(
           "Error",

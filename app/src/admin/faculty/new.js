@@ -1,5 +1,6 @@
 import MainLayout from "@components/Layouts/MainLayout";
 import Picker from "@components/UI/Picker";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -16,6 +17,7 @@ import { addFaculty } from "../../../Actions/Controllers/FacultyController";
 import DatePicker from "../../../Components/UI/DatePicker";
 import PhotoPicker from "../../../Components/UI/PhotoPicker";
 import { FacultyDesignations } from "../../../Constants/facultyDesignation";
+import { ROUTES } from "../../../Constants/routes";
 import { SystemAlert } from "../../../Constants/SystemAlert";
 import { addFacultySchema } from "../../../schema/addFacultySchema";
 
@@ -96,7 +98,7 @@ const AddFaculty = () => {
     }));
   };
 
-  // --- Specializations Chip Handlers ---
+
   const addSpecialization = () => {
     if (newSpecialization.trim() !== "") {
       setFaculty((prev) => ({
@@ -122,9 +124,10 @@ const AddFaculty = () => {
     }
 
     try {
-      const res = await addFaculty(result.data);
+      const res = await addFaculty(result.data);      
       if (res.success) {
         SystemAlert("Success", "Faculty added successfully!");
+        router.push(ROUTES.ADMIN_FACULTYS);
       } else {
         SystemAlert("Error", res.message || "Failed to add faculty.");
       }

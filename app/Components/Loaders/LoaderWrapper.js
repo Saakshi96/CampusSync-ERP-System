@@ -1,4 +1,4 @@
-// LoaderWrapper.js
+//app/Components/Loaders/LoaderWrapper.js
 import { serverError } from "@constants/Alerts";
 import { ROUTES } from "@constants/routes";
 import { router } from "expo-router";
@@ -7,7 +7,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 const LoaderWrapper = ({ loading, children, status }) => {
   useEffect(() => {    
-    if (  status === 401) {
+    if ( status === 401) {
       router.push(ROUTES.LOGIN);
     }
     if (status === 500) {
@@ -17,7 +17,7 @@ const LoaderWrapper = ({ loading, children, status }) => {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* Always render children */}
+
       {children}
 
       {/* Overlay for server error */}

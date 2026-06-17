@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Alert,
   Linking,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -38,7 +39,6 @@ const DepartmentDetail = () => {
     );
   };
 
-
   const getUpdatedFields = (original, current) => {
     const updated = {};
     for (const key in current) {
@@ -65,7 +65,7 @@ const DepartmentDetail = () => {
       const res = await updateDepartment(dept_id, updatedFields);
       if (res.success) {
         Alert.alert("Success", "Department updated successfully!");
-        setOriginalDepartment(department); // update baseline
+        setOriginalDepartment(department);
         setIsEditing(false);
       } else {
         Alert.alert("Error", res.message || "Failed to update department.");
@@ -81,7 +81,7 @@ const DepartmentDetail = () => {
       const res = await getDepartmentById(dept_id);
       if (res.success) {
         setDepartment(res.data);
-        setOriginalDepartment(res.data); 
+        setOriginalDepartment(res.data);
       }
     };
     if (dept_id) getDepartments();
@@ -98,22 +98,26 @@ const DepartmentDetail = () => {
       }
     };
     if (isEditing && department._id) getTeachers();
-  }, [isEditing, department]);
+  }, [isEditing, department._id]);
 
   return (
     <MainLayout title={department.code}>
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.card}>
           {/* Header */}
           <View style={styles.headerRow}>
             {isEditing ? (
-              <TextInput
-                style={styles.inputTitle}
-                value={department.name}
-                onChangeText={(text) =>
-                  setDepartment({ ...department, name: text })
-                }
-              />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.label}>Department Name</Text>
+                <TextInput
+                  style={styles.inputTitle}
+                  value={department.name}
+                  onChangeText={(text) =>
+                    setDepartment({ ...department, name: text })
+                  }
+                  placeholder="Enter Department Name"
+                />
+              </View>
             ) : (
               <Text style={styles.name}>{department.name}</Text>
             )}
@@ -132,15 +136,19 @@ const DepartmentDetail = () => {
             </View>
           </View>
 
+          {/* Department Code */}
           {isEditing ? (
-            <TextInput
-              style={styles.input}
-              value={department.code}
-              onChangeText={(text) =>
-                setDepartment({ ...department, code: text })
-              }
-              placeholder="Department Code"
-            />
+            <>
+              <Text style={styles.label}>Department Code</Text>
+              <TextInput
+                style={styles.input}
+                value={department.code}
+                onChangeText={(text) =>
+                  setDepartment({ ...department, code: text })
+                }
+                placeholder="Enter Department Code"
+              />
+            </>
           ) : (
             <Text style={styles.code}>Code: {department.code}</Text>
           )}
@@ -156,11 +164,11 @@ const DepartmentDetail = () => {
           </View>
 
           {/* HOD */}
-          <View style={styles.row}>
-            <Text style={styles.label}>HOD:</Text>
+          <View style={{ marginTop: 12 }}>
+            <Text style={styles.label}>Head of Department (HOD)</Text>
             {isEditing ? (
               <Picker
-                style={styles.designationInput}
+                style={styles.input}
                 options={teacher.map((t) => ({
                   label: t.name,
                   value: t.id,
@@ -185,27 +193,19 @@ const DepartmentDetail = () => {
           </View>
 
           {/* Contacts */}
-          {isEditing ? (
-            <>
+          <View style={{ marginTop: 12 }}>
+            <Text style={styles.label}>Contact Email</Text>
+            {isEditing ? (
               <TextInput
                 style={styles.input}
                 value={department.contactEmail}
                 onChangeText={(text) =>
                   setDepartment({ ...department, contactEmail: text })
                 }
-                placeholder="Contact Email"
+                placeholder="Enter Contact Email"
+                keyboardType="email-address"
               />
-              <TextInput
-                style={styles.input}
-                value={department.contactPhone}
-                onChangeText={(text) =>
-                  setDepartment({ ...department, contactPhone: text })
-                }
-                placeholder="Contact Phone"
-              />
-            </>
-          ) : (
-            <>
+            ) : (
               <TouchableOpacity
                 onPress={() => handleEmail(department.contactEmail)}
               >
@@ -213,6 +213,23 @@ const DepartmentDetail = () => {
                   📧 {department.contactEmail ?? "N/A"}
                 </Text>
               </TouchableOpacity>
+            )}
+          </View>
+
+          <View style={{ marginTop: 12 }}>
+            <Text style={styles.label}>Contact Phone</Text>
+            {isEditing ? (
+              <TextInput
+                style={styles.input}
+                value={department.contactPhone}
+                onChangeText={(text) => {
+                  const cleanedText = text.replace(/[^0-9]/g, "");
+                  setDepartment({ ...department, contactPhone: cleanedText });
+                }}
+                placeholder="Enter Contact Phone"
+                keyboardType="phone-pad"
+              />
+            ) : (
               <TouchableOpacity
                 onPress={() => handleCall(department.contactPhone)}
               >
@@ -220,8 +237,8 @@ const DepartmentDetail = () => {
                   📞 {department.contactPhone ?? "N/A"}
                 </Text>
               </TouchableOpacity>
-            </>
-          )}
+            )}
+          </View>
         </View>
 
         {/* Action Button */}
@@ -237,7 +254,7 @@ const DepartmentDetail = () => {
             <Text style={styles.editText}>✏️ Edit Department</Text>
           </TouchableOpacity>
         )}
-      </View>
+      </ScrollView>
     </MainLayout>
   );
 };
@@ -246,9 +263,8 @@ export default DepartmentDetail;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#F3F4F6",
     padding: 16,
+    backgroundColor: "#F3F4F6",
   },
   card: {
     backgroundColor: "#fff",
@@ -263,16 +279,21 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 6,
+    marginBottom: 12,
   },
   name: { fontSize: 22, fontWeight: "700", color: "#0F172A", flex: 1 },
   code: { fontSize: 14, color: "#64748B", marginBottom: 12 },
   row: {
     flexDirection: "row",
     alignItems: "center",
-    marginVertical: 6,
+    marginVertical: 8,
   },
-  label: { fontSize: 14, color: "#6B7280", fontWeight: "600", marginRight: 6 },
+  label: {
+    fontSize: 14,
+    color: "#374151",
+    fontWeight: "600",
+    marginBottom: 4,
+  },
   hodName: { fontSize: 16, color: "#111827", fontWeight: "600" },
   count: { fontSize: 15, color: "#1F2937", marginRight: 16 },
   contact: { fontSize: 14, color: "#374151", marginVertical: 6 },
@@ -305,16 +326,19 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     fontSize: 14,
-    marginVertical: 6,
+    marginBottom: 12,
     color: "#111827",
+    backgroundColor: "#F9FAFB",
   },
   inputTitle: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: "700",
     color: "#111827",
-    borderBottomWidth: 1,
+    borderWidth: 1,
     borderColor: "#CBD5E1",
-    flex: 1,
-    marginRight: 10,
+    borderRadius: 8,
+    padding: 8,
+    backgroundColor: "#F9FAFB",
+    marginBottom: 12,
   },
 });

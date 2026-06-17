@@ -1,3 +1,4 @@
+// app/Components/Layouts/DashboardLayout.js
 import Sidebar from "@components/DashboardComponants/SideBar";
 import TopBar from "@components/DashboardComponants/TopBar";
 import { getMenuItems } from "@constants/SideBarMenuItems";
@@ -15,6 +16,7 @@ import { useSelector } from "react-redux";
 
 const ResponsiveDashboardLayout = ({ children, title }) => {
   const user = useSelector((state) => state.user.user);
+
 
 
   const [screenData, setScreenData] = useState(Dimensions.get("window"));
@@ -88,7 +90,7 @@ const ResponsiveDashboardLayout = ({ children, title }) => {
         sidebarOpen={sidebarOpen}
         toggleSidebar={toggleSidebar}
         closeMobileSidebar={closeMobileSidebar}
-        menuItems={getMenuItems(user.role)}
+        menuItems={getMenuItems(user.role , user.designation)}
       />
 
       <View

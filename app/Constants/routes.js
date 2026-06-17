@@ -20,7 +20,11 @@ export const ROUTES = {
   FACULTY_ATTENDENCE:'src/faculty/attendence',
   FACULTY_LECTURE_ATTENDENCE:'src/faculty/attendence/[lecture_id]',
 
+  FACULTYS: "src/faculty/faculty",
+  FACULTYS_VIEW: "src/faculty/faculty/[faculty_id]",
 
+  FACULTY_STUDENT_LIST: "src/faculty/student",
+  FACULTY_STUDENT_VIEW: "src/faculty/student/[student_id]",
 
 
 
@@ -39,5 +43,11 @@ export const ROUTES = {
 
   ADMIN_STUDENT_LIST: "src/admin/student",
   ADMIN_STUDENT_VIEW: "src/admin/student/[student_id]",
-  ADMIN_STUDENT_NEW:"src/admin/student/create"
+  ADMIN_STUDENT_NEW:"src/admin/student/create",
+
+  ADMIN_ROOM_LIST: "src/admin/room",
+  ADMIN_ROOM_VIEW: "src/admin/room/[room_id]",
+  ADMIN_ROOM_NEW:"src/admin/room/add"
+
+  
 };

@@ -1,416 +1,357 @@
 import MainLayout from "@components/Layouts/MainLayout";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { Picker } from "@react-native-picker/picker";
-import * as DocumentPicker from "expo-document-picker";
+import { SystemAlert } from "@constants/SystemAlert";
+import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  Image,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import * as XLSX from 'xlsx';
-import {
-    addStudent,
-    getAllDepartments,
-    getAllSchemes,
-    getAllSemesters,
-} from "../../../Actions/Controllers/StudentController"; // replace with actual
+import { getAllDepartment } from "../../../Actions/Controllers/DepartmentController";
+import { getAllSchemes } from "../../../Actions/Controllers/schemaController";
+import { addStudent } from "../../../Actions/Controllers/StudentController";
+import DatePicker from "../../../Components/UI/DatePicker";
+import Picker from "../../../Components/UI/Picker";
 
 const CreateStudentScreen = () => {
-    const [form, setForm] = useState({
-        rollNumber: "",
-        uidi: "",
-        firstName: "",
-        lastName: "",
-        dob: new Date(),
-        gender: "male",
-        contactEmail: "",
-        contactPhone: "",
-        department: "",
-        scheme: "",
-        admissionYear: new Date().getFullYear().toString(),
-        currentSemester: "",
-        status: "active",
+  const [form, setForm] = useState({
+    type: "normal",
+    scheme: "",
+    rollNumber: "",
+    firstName: "",
+    lastName: "",
+    dob: new Date(),
+    gender: "male",
+    contactEmail: "",
+    contactPhone: "",
+    department: "",
+    profilePic: null, // ✅ added
+  });
+
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [departments, setDepartments] = useState([]);
+  const [scheme, setSchem] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const fetchDropdowns = async () => {
+    setLoading(true);
+    try {
+      const dep = await getAllDepartment();
+      setDepartments(dep.data);
+      console.log(dep.data);
+
+      const schmes = await getAllSchemes({ key: "status", value: "active" });
+      setSchem(schmes.data);
+    } catch (error) {
+      SystemAlert("Error", "Failed to load department data.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDropdowns();
+  }, []);
+
+  const handleChange = (field, value) => {
+    console.log(field, value);
+
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+
+  const pickImage = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      quality: 1,
     });
 
-    const [showDatePicker, setShowDatePicker] = useState(false);
-    const [departments, setDepartments] = useState([]);
-    const [schemes, setSchemes] = useState([]);
-    const [semesters, setSemesters] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [uploadMessage, setUploadMessage] = useState("");
+    if (!result.canceled) {
+      setForm({ ...form, profilePic: result.assets[0].uri });
+    }
+  };
 
-    const fetchDropdowns = async () => {
-        setLoading(true);
-        try {
-            const [dep, sch, sem] = await Promise.all([
-                getAllDepartments(),
-                getAllSchemes(),
-                getAllSemesters(),
-            ]);
-            setDepartments(dep.data);
-            setSchemes(sch.data);
-            setSemesters(sem.data);
-        } catch (error) {
-            Alert.alert("Error", "Failed to load dropdown data.");
-        } finally {
-            setLoading(false);
-        }
-    };
+  const handleSubmit = async () => {
+    console.log(form);
 
-    useEffect(() => {
-        fetchDropdowns();
-    }, []);
+    if (
+      !form.firstName ||
+      !form.lastName ||
+      !form.contactEmail ||
+      !form.department
+    ) {
+      SystemAlert("Missing Fields", "Please fill all required fields.");
+      return;
+    }
 
-    const handleChange = (field, value) => {
-        setForm((prev) => ({ ...prev, [field]: value }));
-    };
+    try {
+      setLoading(true);
 
-    const handleDateChange = (event, date) => {
-        setShowDatePicker(false);
-        if (date) handleChange("dob", date);
-    };
+      const res = await addStudent(form);
+      if (res.success) {
+        SystemAlert("✅ Success", "Student created successfully");
+        setForm({
+          rollNumber: "",
+          firstName: "",
+          lastName: "",
+          dob: new Date(),
+          gender: "male",
+          contactEmail: "",
+          contactPhone: "",
+          department: "",
+          profilePic: null,
+        });
+      } else {
+        SystemAlert("❌ Error", res.message || "Failed to create student");
+      }
+    } catch (error) {
+      console.error(error);
+      SystemAlert("❌ Error", "Server error");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    const handleFileUpload = async () => {
-        try {
-            const res = await DocumentPicker.getDocumentAsync({
-                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                copyToCacheDirectory: true,
-            });
+  return (
+    <MainLayout title="Add Student" loading={false}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: "#F4F6F9" }}>
+        <View style={{ flex: 1 }}>
+          <ScrollView contentContainerStyle={styles.container}>
+            <View style={styles.header}>
+              <Text style={styles.heading}>Student Information</Text>
+              <Text style={styles.subheading}>
+                Fill out the form below to add a new student. Fields marked with
+                * are required.
+              </Text>
+            </View>
 
-            if (res.canceled) {
-                setUploadMessage("File upload canceled.");
-                return;
-            }
+            {/* First Name */}
+            <Text style={styles.label}>First Name *</Text>
+            <TextInput
+              style={styles.input}
+              value={form.firstName}
+              onChangeText={(val) => handleChange("firstName", val)}
+            />
 
-            setLoading(true);
-            const fileUri = res.assets[0].uri;
-            const response = await fetch(fileUri);
-            const data = await response.arrayBuffer();
-            const workbook = XLSX.read(data, { type: 'array' });
-            const sheetName = workbook.SheetNames[0];
-            const worksheet = workbook.Sheets[sheetName];
-            const json = XLSX.utils.sheet_to_json(worksheet);
+            {/* Last Name */}
+            <Text style={styles.label}>Last Name *</Text>
+            <TextInput
+              style={styles.input}
+              value={form.lastName}
+              onChangeText={(val) => handleChange("lastName", val)}
+            />
 
-            // Process and upload the student data from the Excel file
-            // You would likely have a bulkUploadStudents API call here
-            const studentsToUpload = json.map(student => ({
-                rollNumber: student["Roll Number"], // Map spreadsheet column names to form fields
-                firstName: student["First Name"],
-                // ... map all other fields
-            }));
-            
-            // Example of a mock API call for bulk upload
-            // const bulkUploadRes = await bulkUploadStudents(studentsToUpload);
-            // if (bulkUploadRes.success) {
-            //     setUploadMessage("✅ Students uploaded successfully!");
-            // } else {
-            //     setUploadMessage("❌ Failed to upload students. Please check the file format.");
-            // }
+            {/* DOB */}
+            <Text style={styles.label}>Date of Birth *</Text>
+            <DatePicker
+              label="Join Date"
+              value={form.dob}
+              onChange={(d) => handleChange("dob", d)}
+            />
 
-            setUploadMessage(`✅ ${json.length} records processed from Excel.`);
+            {/* Gender */}
+            <Text style={styles.label}>Gender *</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                options={[
+                  { label: "Male", value: "male" },
+                  { label: "Female", value: "female" },
+                  { label: "Other", value: "other" },
+                ]}
+                selectedValue={form.gender}
+                onValueChange={(val) => handleChange("gender", val)}
+              />
+            </View>
 
-        } catch (error) {
-            console.error(error);
-            setUploadMessage("❌ Error processing file.");
-        } finally {
-            setLoading(false);
-        }
-    };
+            {/* Email */}
+            <Text style={styles.label}>Contact Email *</Text>
+            <TextInput
+              style={styles.input}
+              value={form.contactEmail}
+              onChangeText={(val) => handleChange("contactEmail", val)}
+              keyboardType="email-address"
+            />
 
-    const handleSubmit = async () => {
-        if (!form.rollNumber || !form.firstName || !form.lastName || !form.contactEmail || !form.department || !form.scheme || !form.admissionYear) {
-            Alert.alert("Missing Fields", "Please fill all required fields.");
-            return;
-        }
+            {/* Phone */}
+            <Text style={styles.label}>Contact Phone</Text>
+            <TextInput
+              style={styles.input}
+              value={form.contactPhone}
+              onChangeText={(text) => {
+                const cleanedText = text.replace(/[^0-9]/g, "");
+                if (cleanedText.length <= 10) {
+                  handleChange("contactPhone", cleanedText);
+                }
+              }}
+              keyboardType="phone-pad"
+            />
 
-        try {
-            setLoading(true);
-            const res = await addStudent(form);
-            if (res.success) {
-                Alert.alert("✅ Success", "Student created successfully");
-                setForm({ ...form, rollNumber: "", firstName: "", lastName: "", contactEmail: "" });
-            } else {
-                Alert.alert("❌ Error", res.message || "Failed to create student");
-            }
-        } catch (error) {
-            console.error(error);
-            Alert.alert("❌ Error", "Server error");
-        } finally {
-            setLoading(false);
-        }
-    };
+            {/* Department */}
+            <Text style={styles.label}>Department *</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                options={[
+                  { label: "Select Department", value: "" },
+                  ...departments.map((d) => ({
+                    label: d.name,
+                    value: d._id,
+                  })),
+                ]}
+                selectedValue={form.department}
+                onValueChange={(val) => handleChange("department", val)}
+              />
+            </View>
 
-    return (
-        <MainLayout title="Add Student" loading={loading}>
-            <ScrollView contentContainerStyle={styles.container}>
-                <View style={styles.header}>
-                    <Text style={styles.heading}>Student Information</Text>
-                    <Text style={styles.subheading}>
-                        Fill out the form below to add a new student. Fields marked with * are required.
-                    </Text>
-                </View>
+            <Text style={styles.label}>Scheme *</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                options={[
+                  { label: "Select Scheme", value: "" },
+                  ...scheme.map((d) => ({
+                    label: d.name,
+                    value: d.id,
+                  })),
+                ]}
+                selectedValue={form.scheme}
+                onValueChange={(val) => handleChange("scheme", val)}
+              />
+            </View>
 
-                {/* File Upload Section */}
-                <View style={styles.sectionContainer}>
-                    <Text style={styles.sectionTitle}>Bulk Upload</Text>
-                    <TouchableOpacity style={styles.uploadButton} onPress={handleFileUpload}>
-                        <Text style={styles.uploadButtonText}>📁 Upload Excel File</Text>
-                    </TouchableOpacity>
-                    {uploadMessage ? (
-                        <Text style={[styles.uploadMessage, uploadMessage.startsWith("❌") ? styles.errorText : styles.successText]}>
-                            {uploadMessage}
-                        </Text>
-                    ) : null}
-                </View>
+            <Text style={styles.label}>Type</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                options={[
+                  { label: "Normal", value: "normal" },
+                  { label: "DSE", value: "dse" },
+                ]}
+                selectedValue={form.type}
+                onValueChange={(val) => handleChange("type", val)}
+              />
+            </View>
 
-                {/* Manual Form Section */}
-                <View style={styles.sectionContainer}>
-                    <Text style={styles.sectionTitle}>Manual Entry</Text>
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Roll Number *"
-                        value={form.rollNumber}
-                        onChangeText={(val) => handleChange("rollNumber", val)}
-                    />
-                    <TextInput
-                        style={styles.input}
-                        placeholder="UIDI"
-                        value={form.uidi}
-                        onChangeText={(val) => handleChange("uidi", val)}
-                    />
-                    <TextInput
-                        style={styles.input}
-                        placeholder="First Name *"
-                        value={form.firstName}
-                        onChangeText={(val) => handleChange("firstName", val)}
-                    />
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Last Name *"
-                        value={form.lastName}
-                        onChangeText={(val) => handleChange("lastName", val)}
-                    />
+            {/* Profile Picture */}
+            <Text style={styles.label}>Profile Picture</Text>
+            <TouchableOpacity style={styles.uploadBtn} onPress={pickImage}>
+              <Text style={{ color: "white" }}>Choose Image</Text>
+            </TouchableOpacity>
+            {form.profilePic && (
+              <Image
+                source={{ uri: form.profilePic }}
+                style={styles.imagePreview}
+              />
+            )}
+          </ScrollView>
 
-                    <TouchableOpacity
-                        style={styles.datePickerInput}
-                        onPress={() => setShowDatePicker(true)}
-                    >
-                        <Text style={styles.datePickerText}>DOB: {form.dob.toDateString()}</Text>
-                    </TouchableOpacity>
-
-                    {showDatePicker && (
-                        <DateTimePicker
-                            value={form.dob}
-                            mode="date"
-                            display="default"
-                            onChange={handleDateChange}
-                        />
-                    )}
-
-                    <View style={styles.pickerContainer}>
-                        <Picker
-                            selectedValue={form.gender}
-                            onValueChange={(val) => handleChange("gender", val)}
-                        >
-                            <Picker.Item label="Male" value="male" />
-                            <Picker.Item label="Female" value="female" />
-                            <Picker.Item label="Other" value="other" />
-                        </Picker>
-                    </View>
-
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Contact Email *"
-                        value={form.contactEmail}
-                        onChangeText={(val) => handleChange("contactEmail", val)}
-                        keyboardType="email-address"
-                    />
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Contact Phone"
-                        value={form.contactPhone}
-                        onChangeText={(val) => handleChange("contactPhone", val)}
-                        keyboardType="phone-pad"
-                    />
-
-                    <View style={styles.pickerContainer}>
-                        <Picker
-                            selectedValue={form.department}
-                            onValueChange={(val) => handleChange("department", val)}
-                        >
-                            <Picker.Item label="Select Department" value="" />
-                            {departments.map((d) => (
-                                <Picker.Item key={d.id} label={d.name} value={d.id} />
-                            ))}
-                        </Picker>
-                    </View>
-
-                    <View style={styles.pickerContainer}>
-                        <Picker
-                            selectedValue={form.scheme}
-                            onValueChange={(val) => handleChange("scheme", val)}
-                        >
-                            <Picker.Item label="Select Scheme" value="" />
-                            {schemes.map((s) => (
-                                <Picker.Item key={s.id} label={s.name} value={s.id} />
-                            ))}
-                        </Picker>
-                    </View>
-
-                    <TextInput
-                        style={styles.input}
-                        placeholder="Admission Year *"
-                        value={form.admissionYear}
-                        onChangeText={(val) => handleChange("admissionYear", val)}
-                        keyboardType="numeric"
-                    />
-
-                    <View style={styles.pickerContainer}>
-                        <Picker
-                            selectedValue={form.currentSemester}
-                            onValueChange={(val) => handleChange("currentSemester", val)}
-                        >
-                            <Picker.Item label="Select Semester" value="" />
-                            {semesters.map((s) => (
-                                <Picker.Item key={s.id} label={s.name} value={s.id} />
-                            ))}
-                        </Picker>
-                    </View>
-
-                    <View style={styles.pickerContainer}>
-                        <Picker
-                            selectedValue={form.status}
-                            onValueChange={(val) => handleChange("status", val)}
-                        >
-                            <Picker.Item label="Active" value="active" />
-                            <Picker.Item label="Passout" value="passout" />
-                            <Picker.Item label="Dropout" value="dropout" />
-                        </Picker>
-                    </View>
-
-                    <TouchableOpacity
-                        style={styles.submitButton}
-                        onPress={handleSubmit}
-                        disabled={loading}
-                    >
-                        <Text style={styles.submitButtonText}>➕ Create Student</Text>
-                    </TouchableOpacity>
-                </View>
-            </ScrollView>
-        </MainLayout>
-    );
+          {/* Sticky Footer Button */}
+          <View style={styles.footer}>
+            <TouchableOpacity
+              style={styles.submitButton}
+              onPress={handleSubmit}
+              disabled={loading}
+            >
+              <Text style={styles.submitButtonText}>➕ Create Student</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </SafeAreaView>
+    </MainLayout>
+  );
 };
 
 export default CreateStudentScreen;
+
 const styles = StyleSheet.create({
-    container: {
-        padding: 20,
-        backgroundColor: "#F4F6F9",
-    },
-    header: {
-        alignItems: "center",
-        marginBottom: 20,
-    },
-    heading: {
-        fontSize: 28,
-        fontWeight: "bold",
-        color: "#1A202C",
-    },
-    subheading: {
-        fontSize: 14,
-        color: "#718096",
-        textAlign: "center",
-        marginTop: 5,
-    },
-    sectionContainer: {
-        backgroundColor: "#FFFFFF",
-        borderRadius: 12,
-        padding: 16,
-        marginBottom: 20,
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
-    },
-    sectionTitle: {
-        fontSize: 20,
-        fontWeight: "bold",
-        color: "#2D3748",
-        marginBottom: 10,
-        borderBottomWidth: 1,
-        borderBottomColor: "#E2E8F0",
-        paddingBottom: 5,
-    },
-    uploadButton: {
-        backgroundColor: "#4299E1",
-        padding: 15,
-        borderRadius: 10,
-        alignItems: "center",
-    },
-    uploadButtonText: {
-        color: "#FFFFFF",
-        fontWeight: "bold",
-        fontSize: 16,
-    },
-    uploadMessage: {
-        marginTop: 10,
-        textAlign: "center",
-        fontSize: 14,
-    },
-    errorText: {
-        color: "#E53E3E",
-    },
-    successText: {
-        color: "#38A169",
-    },
-    input: {
-        borderWidth: 1,
-        borderColor: "#E2E8F0",
-        backgroundColor: "#F7FAFC",
-        padding: 14,
-        borderRadius: 10,
-        marginBottom: 15,
-        fontSize: 16,
-        color: "#2D3748",
-    },
-    datePickerInput: {
-        borderWidth: 1,
-        borderColor: "#E2E8F0",
-        backgroundColor: "#F7FAFC",
-        padding: 14,
-        borderRadius: 10,
-        marginBottom: 15,
-        justifyContent: "center",
-        minHeight: 50,
-    },
-    datePickerText: {
-        fontSize: 16,
-        color: "#4A5568",
-    },
-    pickerContainer: {
-        borderWidth: 1,
-        borderColor: "#E2E8F0",
-        borderRadius: 10,
-        marginBottom: 15,
-        backgroundColor: "#F7FAFC",
-        overflow: "hidden",
-    },
-    submitButton: {
-        backgroundColor: "#38A169",
-        padding: 16,
-        borderRadius: 10,
-        alignItems: "center",
-        marginTop: 20,
-    },
-    submitButtonText: {
-        color: "#FFFFFF",
-        fontWeight: "bold",
-        fontSize: 18,
-    },
+  container: {
+    padding: 20,
+    backgroundColor: "#F4F6F9",
+  },
+  header: {
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  heading: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#1A202C",
+  },
+  subheading: {
+    fontSize: 14,
+    color: "#718096",
+    textAlign: "center",
+    marginTop: 5,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#2D3748",
+    marginBottom: 6,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    backgroundColor: "#F7FAFC",
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 15,
+    fontSize: 16,
+    color: "#2D3748",
+  },
+  datePickerInput: {
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    backgroundColor: "#F7FAFC",
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 15,
+    justifyContent: "center",
+    minHeight: 50,
+  },
+  datePickerText: {
+    fontSize: 16,
+    color: "#4A5568",
+  },
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    borderRadius: 10,
+    marginBottom: 15,
+    backgroundColor: "#F7FAFC",
+    overflow: "hidden",
+  },
+  uploadBtn: {
+    backgroundColor: "#4a90e2",
+    padding: 12,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  imagePreview: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    marginTop: 10,
+  },
+  footer: {
+    padding: 16,
+    backgroundColor: "#fff",
+    borderTopWidth: 1,
+    borderTopColor: "#E2E8F0",
+  },
+  submitButton: {
+    backgroundColor: "#38A169",
+    padding: 16,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  submitButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 18,
+  },
 });

@@ -115,7 +115,7 @@ const addFaculty = async (data) => {
         status: res.status,
         success: res.data.success,
         message: res.data.message || "Faculty added successfully",
-        data: refactorDepartmentData(res.data.data),
+   
       };
     }
 

@@ -8,7 +8,9 @@ const initialState = {
     name: null,
     profile: null,
     role: null,
-    isDeviceVerified:null
+    isDeviceVerified:null,
+    designation:null,
+    deptId:null,
   },
 };
 
@@ -23,6 +25,8 @@ const userSlice = createSlice({
       state.user.profile = action.payload.profile;
       state.user.role = action.payload.role;
       state.user.isDeviceVerified = action.payload.isDeviceVerified
+      state.user.designation = action.payload.designation
+      state.user.deptId = action.payload.deptId
     },
 
     resetUserProfile: (state) => {
@@ -33,6 +37,8 @@ const userSlice = createSlice({
         profile: null,
         role: null,
         isDeviceVerified:null,
+        deptId:null,
+        designation:null,
       };
     },
   },

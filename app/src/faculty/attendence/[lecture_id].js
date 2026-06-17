@@ -93,6 +93,8 @@ useEffect(()=>{
       ),
       token: "AIDS",
     });
+    console.log(res.data);
+    
     if (res.success) setStudents(res.data.students);
     else return;
     try {

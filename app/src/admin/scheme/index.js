@@ -3,13 +3,13 @@ import { useNavigation } from "@react-navigation/native";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Alert,
-    FlatList,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { getAllSchemes } from "../../../Actions/Controllers/schemaController";
 import { ROUTES } from "../../../Constants/routes";
@@ -22,7 +22,7 @@ const SchemeListScreen = () => {
   const fetchSchemes = async () => {
     setLoading(true);
     try {
-      const res = await getAllSchemes({});
+      const res = await getAllSchemes();
       setSchemes(res.data || []);
     } catch (error) {
       Alert.alert("Error", "Failed to fetch schemes.");

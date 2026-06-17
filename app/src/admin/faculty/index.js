@@ -9,44 +9,53 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { getAllDepartment } from "../../../Actions/Controllers/DepartmentController";
 import { getAllFaculties } from "../../../Actions/Controllers/FacultyController";
+import Picker from "../../../Components/UI/Picker";
+import { FacultyDesignations } from "../../../Constants/facultyDesignation";
 import { ROUTES } from "../../../Constants/routes";
 
 const FacultyList = ({ navigation }) => {
   const [search, setSearch] = useState("");
   const [faculty, setFaculty] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [deptFilter, setDeptFilter] = useState("");
+  const [designationFilter, setDesignationFilter] = useState("");
 
   useEffect(() => {
-    const fetchFaculties = async () => {
+    const fetchData = async () => {
       try {
-                const res = await getAllFaculties();
-        if (res.success) {
-          console.log(res.data);
-          setFaculty(res.data);
-        } else {
-          console.error("Failed to fetch faculties:", res.message);
-        }
+        const res = await getAllFaculties();
+        if (res.success) setFaculty(res.data);
+
+        const deptRes = await getAllDepartment();
+        if (deptRes.success) setDepartments(deptRes.data);
       } catch (error) {
-        console.error("Error fetching faculties:", error);
+        console.error(error);
       }
     };
-
-    fetchFaculties();
+    fetchData();
   }, []);
 
-  const filteredData = faculty.filter(
-    (f) =>
-      f.name.toLowerCase().includes(search.toLowerCase()) ||
+  const filteredData = faculty.filter(f =>
+    (f.name.toLowerCase().includes(search.toLowerCase()) ||
       f.designation.toLowerCase().includes(search.toLowerCase()) ||
-      f.primaryDept.toLowerCase().includes(search.toLowerCase())
+      f.primaryDept?.toLowerCase().includes(search.toLowerCase())) &&
+    (deptFilter ? f.department?.id === deptFilter : true) &&
+    (designationFilter ? f.designation === designationFilter : true)
   );
+
+  const resetFilters = () => {
+    setDeptFilter("");
+    setDesignationFilter("");
+  };
 
   const renderFacultyCard = ({ item }) => (
     <View style={styles.card}>
       <View style={{ flex: 1 }}>
         <Text style={styles.name}>{item.name}</Text>
         <Text style={styles.text}>{item.designation}</Text>
-        <Text style={styles.text}>Dept: {item.department.code}</Text>
+        <Text style={styles.text}>Dept: {item.department?.code || "-"}</Text>
         <Text
           style={[
             styles.status,
@@ -57,15 +66,12 @@ const FacultyList = ({ navigation }) => {
               : styles.inactive,
           ]}
         >
-          {item.status.toUpperCase()}
+          {item.status?.toUpperCase() || "-"}
         </Text>
       </View>
-
       <TouchableOpacity
         style={styles.viewButton}
-        onPress={() =>
-          router.push(`${ROUTES.ADMIN_FACULTYS}/${item.id}`)
-        }
+        onPress={() => router.push(`${ROUTES.ADMIN_FACULTYS}/${item.id}`)}
       >
         <Text style={styles.viewText}>View</Text>
       </TouchableOpacity>
@@ -75,7 +81,6 @@ const FacultyList = ({ navigation }) => {
   return (
     <MainLayout title="Faculty List">
       <View style={styles.container}>
-        {/* Search */}
         <View style={styles.header}>
           <TextInput
             style={styles.searchInput}
@@ -91,7 +96,30 @@ const FacultyList = ({ navigation }) => {
           </TouchableOpacity>
         </View>
 
-        {/* List */}
+        <View style={styles.filtersRow}>
+          <View style={styles.filter}>
+            <Text style={styles.filterLabel}>Department</Text>
+            <Picker
+              selectedValue={deptFilter}
+              options={[{ label: "All Departments", value: "" }, ...departments.map(d => ({ label: d.name, value: d._id }))]}
+              onValueChange={setDeptFilter}
+            />
+          </View>
+          <View style={styles.filter}>
+            <Text style={styles.filterLabel}>Designation</Text>
+            <Picker
+              selectedValue={designationFilter}
+              options={[{ label: "All Designations", value: "" }, ...FacultyDesignations]}
+              onValueChange={setDesignationFilter}
+            />
+          </View>
+          {(deptFilter || designationFilter) && (
+            <TouchableOpacity style={styles.resetButton} onPress={resetFilters}>
+              <Text style={styles.resetText}>Reset</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
         <FlatList
           data={filteredData}
           keyExtractor={(item) => item._id}
@@ -134,10 +162,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  newButtonText: {
-    color: "#fff",
-    fontWeight: "600",
-  },
+  viewText: { color: "#fff", fontWeight: "600" },
+  filtersRow: { flexDirection: "row", alignItems: "center", marginBottom: 16, flexWrap: "wrap" },
+  filter: { flex: 1, minWidth: 140, marginRight: 10 },
+  filterLabel: { fontWeight: "600", marginBottom: 4 },
+  resetButton: { backgroundColor: "#E74C3C", paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8 },
+  resetText: { color: "#fff", fontWeight: "600" },
   card: {
     flexDirection: "row",
     alignItems: "center",
@@ -152,23 +182,9 @@ const styles = StyleSheet.create({
   },
   name: { fontSize: 16, fontWeight: "700", color: "#111827" },
   text: { fontSize: 14, color: "#374151", marginTop: 2 },
-  status: {
-    marginTop: 6,
-    fontWeight: "700",
-    paddingVertical: 2,
-    paddingHorizontal: 8,
-    borderRadius: 8,
-    alignSelf: "flex-start",
-  },
+  status: { marginTop: 6, fontWeight: "700", paddingVertical: 2, paddingHorizontal: 8, borderRadius: 8, alignSelf: "flex-start" },
   active: { backgroundColor: "#DCFCE7", color: "#166534" },
   inactive: { backgroundColor: "#FEE2E2", color: "#991B1B" },
   onLeave: { backgroundColor: "#FEF9C3", color: "#854D0E" },
-  viewButton: {
-    backgroundColor: "#2563EB",
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    marginLeft: 12,
-  },
-  viewText: { color: "#fff", fontWeight: "600" },
+  viewButton: { backgroundColor: "#2563EB", paddingVertical: 8, paddingHorizontal: 16, borderRadius: 8, marginLeft: 12 },
 });
